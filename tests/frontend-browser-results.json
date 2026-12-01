@@ -1,0 +1,114 @@
+{
+  "renderer": "React 19.2.0 + browser DOM; SDK/REST fixtures",
+  "checks": [
+    {
+      "name": "initial cache-only GET account/messages",
+      "ok": true
+    },
+    {
+      "name": "five columns, 50 compact rows",
+      "ok": true
+    },
+    {
+      "name": "checkbox/star never open body",
+      "ok": true
+    },
+    {
+      "name": "HTML sandbox empty and CSP deny-all",
+      "ok": true
+    },
+    {
+      "name": "HTML rendered then confirmed read",
+      "ok": true
+    },
+    {
+      "name": "manual unread remains unread",
+      "ok": true
+    },
+    {
+      "name": "no automatic attachment downloads",
+      "ok": true
+    },
+    {
+      "name": "download exact backend path/name",
+      "ok": true
+    },
+    {
+      "name": "explicit remote pagination, 6 rows",
+      "ok": true
+    },
+    {
+      "name": "offline refresh keeps cache and reports failure",
+      "ok": true
+    },
+    {
+      "name": "server search encoded and all fixture matches",
+      "ok": true
+    },
+    {
+      "name": "scope switch clears detail and password",
+      "ok": true
+    }
+  ],
+  "calls": [
+    {
+      "path": "/account",
+      "method": "GET"
+    },
+    {
+      "path": "/messages?view=inbox&page=1",
+      "method": "GET"
+    },
+    {
+      "path": "/flags",
+      "method": "POST"
+    },
+    {
+      "path": "/messages/100%3A55/body",
+      "method": "GET"
+    },
+    {
+      "path": "/flags",
+      "method": "POST"
+    },
+    {
+      "path": "/flags",
+      "method": "POST"
+    },
+    {
+      "path": "/messages/100%3A55/attachments/attachment-1",
+      "method": "POST"
+    },
+    {
+      "path": "/messages?view=inbox&page=2&remote=true",
+      "method": "GET"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST"
+    },
+    {
+      "path": "/messages?view=inbox&page=1&remote=true",
+      "method": "GET"
+    },
+    {
+      "path": "/search?q=%E8%AE%BE%E5%A4%87&page=1",
+      "method": "GET"
+    },
+    {
+      "path": "/account",
+      "method": "GET"
+    },
+    {
+      "path": "/messages?view=inbox&page=1",
+      "method": "GET"
+    }
+  ],
+  "downloads": [
+    {
+      "path": "C:/fixture/接口确认清单.pdf",
+      "name": "接口确认清单.pdf",
+      "epoch": 1
+    }
+  ]
+}
