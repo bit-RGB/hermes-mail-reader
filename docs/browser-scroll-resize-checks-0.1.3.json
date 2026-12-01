@@ -1,0 +1,95 @@
+{
+  "renderer": "Chromium + React; SDK/REST fixtures, native CDP pointer drag",
+  "checks": [
+    {
+      "name": "no page footer or previous/next buttons",
+      "ok": true
+    },
+    {
+      "name": "header remains fixed while rows scroll",
+      "ok": true,
+      "scrollTop": 300,
+      "headerTop": 95
+    },
+    {
+      "name": "light header background is opaque host surface",
+      "ok": true,
+      "background": "rgb(250, 250, 250)"
+    },
+    {
+      "name": "scrolled header updates to opaque dark theme",
+      "ok": true,
+      "background": "rgb(30, 30, 34)"
+    },
+    {
+      "name": "reader has a keyboard-focusable vertical divider",
+      "ok": true
+    },
+    {
+      "name": "scroll continuation retains 50 original plus 6 next messages",
+      "ok": true
+    },
+    {
+      "name": "continuation keeps selected HTML body and reader open",
+      "ok": true
+    },
+    {
+      "name": "end does not repeatedly request another page",
+      "ok": true
+    },
+    {
+      "name": "native pointer drag widens reader and narrows list",
+      "ok": true,
+      "before": {
+        "reader": 522.109375,
+        "list": 612.890625,
+        "ratio": 46,
+        "frame": 441.109375,
+        "callCount": 6,
+        "rows": 56
+      },
+      "after": {
+        "reader": 657.609375,
+        "list": 477.390625,
+        "ratio": 58,
+        "frame": 576.609375,
+        "callCount": 6,
+        "rows": 56
+      }
+    },
+    {
+      "name": "drag preserves body dimensions, rows and REST activity",
+      "ok": true,
+      "after": {
+        "reader": 657.609375,
+        "list": 477.390625,
+        "ratio": 58,
+        "frame": 576.609375,
+        "callCount": 6,
+        "rows": 56
+      }
+    },
+    {
+      "name": "keyboard nudges divider without fetching",
+      "ok": true,
+      "afterKeyboard": {
+        "reader": 629.234375,
+        "list": 505.765625,
+        "ratio": 55,
+        "frame": 548.234375,
+        "callCount": 6,
+        "rows": 56
+      }
+    },
+    {
+      "name": "close still releases full list width",
+      "ok": true
+    },
+    {
+      "name": "reopen retains adjusted reader share",
+      "ok": true,
+      "beforeClose": 58,
+      "reopened": 55
+    }
+  ]
+}

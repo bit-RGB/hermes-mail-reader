@@ -1,0 +1,8 @@
+审查报告已写入：
+C:/Users/dell/Desktop/邮件读取插件/docs/settings-dialog-independent-review.md
+
+发现 1 项 Important：保存未完成时关闭弹窗，焦点恢复目标“账号设置”按钮仍被禁用，且回调阻止了默认恢复行为。未发现 Critical。
+
+指定测试 7/7 通过；多账号及异步守卫、正文渲染代码段与基线一致。报告注明 SDK 替身测试不构成原生 FocusScope 验证。
+
+仅新增报告，未修改源码或已安装插件。

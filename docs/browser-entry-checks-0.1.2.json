@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "result": {
+    "renderer": "React/Chromium; SDK/REST fixtures, not live Hermes",
+    "checks": [
+      {
+        "name": "entry automatically refreshes once",
+        "ok": true
+      },
+      {
+        "name": "top mail/manual-refresh header removed",
+        "ok": true
+      },
+      {
+        "name": "plugin font matches host",
+        "ok": true,
+        "font": "\"Microsoft YaHei\", serif",
+        "size": "16px"
+      },
+      {
+        "name": "navigation/input font matches host",
+        "ok": true
+      },
+      {
+        "name": "star fill follows current host accent",
+        "ok": true,
+        "fill": "rgb(87, 132, 210)"
+      },
+      {
+        "name": "star updates immediately on accent change",
+        "ok": true
+      },
+      {
+        "name": "HTML receives host font and size",
+        "ok": true
+      },
+      {
+        "name": "opening a message does not refresh list again",
+        "ok": true
+      },
+      {
+        "name": "open HTML tracks host font changes",
+        "ok": true
+      },
+      {
+        "name": "sandbox/network protections retained",
+        "ok": true
+      },
+      {
+        "name": "reentering valid scope refreshes once",
+        "ok": true
+      },
+      {
+        "name": "no polling after entry",
+        "ok": true
+      }
+    ]
+  }
+}

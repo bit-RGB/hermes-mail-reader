@@ -1,0 +1,9 @@
+{
+  "applied": true,
+  "home": "C:\\Users\\dell\\AppData\\Local\\hermes",
+  "backend": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader",
+  "desktop": "C:\\Users\\dell\\AppData\\Local\\hermes\\desktop-plugins\\mail-reader",
+  "configuration": "仅启用当前 home 的 mail-reader，保留其他插件和设置",
+  "network": "不连接邮箱，不收信，不修改邮件",
+  "backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\config.yaml.mail-reader-20261029-173841-268926.bak"
+}

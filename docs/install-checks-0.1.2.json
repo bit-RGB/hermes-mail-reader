@@ -1,0 +1,13 @@
+{
+  "version": "0.1.2",
+  "files": {
+    "desktop-plugins\\mail-reader\\plugin.js": true,
+    "plugins\\mail-reader\\desktop\\plugin.js": true,
+    "plugins\\mail-reader\\plugin.yaml": true
+  },
+  "enabled": true,
+  "backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\config.yaml.mail-reader-20261029-131022-c1c1f9.bak",
+  "old_plugin_backup_exists": true,
+  "live_renderer_verified": false,
+  "provider_acceptance_tested": false
+}

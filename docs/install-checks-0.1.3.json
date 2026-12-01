@@ -1,0 +1,29 @@
+{
+  "version": "0.1.3",
+  "files": {
+    "desktop-plugins\\mail-reader\\plugin.js": true,
+    "plugins\\mail-reader\\desktop\\plugin.js": true,
+    "plugins\\mail-reader\\plugin.yaml": true,
+    "plugins\\mail-reader\\dashboard\\plugin_api.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\cache.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\credentials.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\errors.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\imap_client.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\parsing.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\service.py": true,
+    "plugins\\mail-reader\\dashboard\\mail_reader\\__init__.py": true
+  },
+  "enabled": true,
+  "backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\config.yaml.mail-reader-20261029-151033-19f751.bak",
+  "previous_plugin_backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugin-backups\\mail-reader-20261029-151033-19f751",
+  "browser_checks": {
+    "browser-scroll-resize-checks-0.1.3.json": 13,
+    "browser-functional-checks-0.1.3.json": 12,
+    "browser-entry-checks-0.1.3.json": 12,
+    "browser-visual-checks-0.1.3.json": 16,
+    "browser-review-checks-0.1.3.json": 7
+  },
+  "browser_total": 60,
+  "live_renderer_verified": false,
+  "provider_tested": false
+}

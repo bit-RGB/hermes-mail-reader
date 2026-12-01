@@ -1,0 +1,128 @@
+TAP version 13
+# Subtest: scroll view has no pagination footer, page counts or prev/next controls
+ok 1 - scroll view has no pagination footer, page counts or prev/next controls
+  ---
+  duration_ms: 21.6925
+  type: 'test'
+  ...
+# Subtest: bottom scroll appends all next rows without closing reader or losing selection; end stops
+ok 2 - bottom scroll appends all next rows without closing reader or losing selection; end stops
+  ---
+  duration_ms: 7.3512
+  type: 'test'
+  ...
+# Subtest: duplicate scroll gestures start one request; overlapping page IDs stay unique
+ok 3 - duplicate scroll gestures start one request; overlapping page IDs stay unique
+  ---
+  duration_ms: 4.7167
+  type: 'test'
+  ...
+# Subtest: failed continuation preserves rows and explicit retry loads same page
+ok 4 - failed continuation preserves rows and explicit retry loads same page
+  ---
+  duration_ms: 5.5386
+  type: 'test'
+  ...
+# Subtest: filter switch invalidates pending continuation response
+ok 5 - filter switch invalidates pending continuation response
+  ---
+  duration_ms: 4.9428
+  type: 'test'
+  ...
+# Subtest: filtered rows removed by read-state do not skip next mail when offsets shift
+ok 6 - filtered rows removed by read-state do not skip next mail when offsets shift
+  ---
+  duration_ms: 5.5756
+  type: 'test'
+  ...
+# Subtest: reader divider supports constrained pointer drag and keyboard without network calls
+ok 7 - reader divider supports constrained pointer drag and keyboard without network calls
+  ---
+  duration_ms: 6.1242
+  type: 'test'
+  ...
+# Subtest: closing cancels resize and stale pointer movement cannot change layout ratio
+ok 8 - closing cancels resize and stale pointer movement cannot change layout ratio
+  ---
+  duration_ms: 4.8433
+  type: 'test'
+  ...
+# Subtest: sticky header has an explicit opaque theme surface rather than inherited transparency
+ok 9 - sticky header has an explicit opaque theme surface rather than inherited transparency
+  ---
+  duration_ms: 4.0365
+  type: 'test'
+  ...
+# Subtest: body finishing during continuation waits and automatically confirms read afterwards
+ok 10 - body finishing during continuation waits and automatically confirms read afterwards
+  ---
+  duration_ms: 5.5152
+  type: 'test'
+  ...
+# Subtest: closing reader cancels read deferred behind continuation
+ok 11 - closing reader cancels read deferred behind continuation
+  ---
+  duration_ms: 5.8537
+  type: 'test'
+  ...
+# Subtest: unconfigured cached view never connects for continuation
+ok 12 - unconfigured cached view never connects for continuation
+  ---
+  duration_ms: 4.6198
+  type: 'test'
+  ...
+# Subtest: server search continuation appends its next server page rather than local filtering
+ok 13 - server search continuation appends its next server page rather than local filtering
+  ---
+  duration_ms: 7.0799
+  type: 'test'
+  ...
+# Subtest: empty filtered viewport auto-fills remaining unread mail instead of declaring empty
+ok 14 - empty filtered viewport auto-fills remaining unread mail instead of declaring empty
+  ---
+  duration_ms: 6.1594
+  type: 'test'
+  ...
+# Subtest: overlapping search pages advance by requested page, not unique row count, and finish
+ok 15 - overlapping search pages advance by requested page, not unique row count, and finish
+  ---
+  duration_ms: 4.8965
+  type: 'test'
+  ...
+# Subtest: queued old scroll callback cannot repeat a settled continuation page
+not ok 16 - queued old scroll callback cannot repeat a settled continuation page
+  ---
+  duration_ms: 6.3629
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    5 !== 4
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 4
+  actual: 5
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:104:70)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: scope switch discards pending continuation and cannot add old account rows
+ok 17 - scope switch discards pending continuation and cannot add old account rows
+  ---
+  duration_ms: 4.9423
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.2024

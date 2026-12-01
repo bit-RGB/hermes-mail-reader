@@ -1,0 +1,15 @@
+{
+  "python_tests": 95,
+  "frontend_tests": 71,
+  "frontend_pass": 71,
+  "frontend_fail": 0,
+  "browser_suites": {
+    "accounts_and_native_input": 21,
+    "frontend-browser-entry.mjs": 12,
+    "frontend-browser-visual.mjs": 16,
+    "scroll_and_native_drag": 13
+  },
+  "browser_total": 62,
+  "live_provider_tested": false,
+  "live_sdk_verified": false
+}

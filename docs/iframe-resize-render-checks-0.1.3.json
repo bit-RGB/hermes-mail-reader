@@ -1,0 +1,7 @@
+{
+  "frameWidth": 548.234375,
+  "frameHeight": 420,
+  "sandbox": "",
+  "rows": 56,
+  "scope": "outer frame; sandboxed OOPIF prevents parent DOM access"
+}

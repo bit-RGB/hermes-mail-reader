@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "result": {
+    "renderer": "React + Chromium layout; SDK/REST fixtures (not Hermes live SDK)",
+    "checks": [
+      {
+        "name": "initial detail collapsed",
+        "ok": true,
+        "width": 0
+      },
+      {
+        "name": "all nav entries have SVG icons",
+        "ok": true
+      },
+      {
+        "name": "only inbox selected",
+        "ok": true
+      },
+      {
+        "name": "obsolete batch buttons absent",
+        "ok": true
+      },
+      {
+        "name": "star has no box fill/border",
+        "ok": true
+      },
+      {
+        "name": "confirmed star still has no box fill",
+        "ok": true
+      },
+      {
+        "name": "right detail expands with intermediate width",
+        "ok": true,
+        "during": 161.546875,
+        "openWidth": 288.53125
+      },
+      {
+        "name": "opened list is narrower",
+        "ok": true,
+        "before": 628,
+        "after": 339.453125
+      },
+      {
+        "name": "detail close and metadata present",
+        "ok": true
+      },
+      {
+        "name": "dark theme follows host foreground",
+        "ok": true,
+        "color": "rgb(232, 232, 236)"
+      },
+      {
+        "name": "HTML still sandboxed and deny-all CSP",
+        "ok": true
+      },
+      {
+        "name": "HTML theme colors follow dark host",
+        "ok": true
+      },
+      {
+        "name": "close animates then releases layout",
+        "ok": true,
+        "closing": 210.4375,
+        "closed": 0,
+        "openWidth": 288.53125,
+        "fullList": 628,
+        "listNow": 628
+      },
+      {
+        "name": "closed detail inert and private content removed",
+        "ok": true
+      },
+      {
+        "name": "Escape closes detail",
+        "ok": true
+      },
+      {
+        "name": "nav selection follows click",
+        "ok": true
+      }
+    ]
+  }
+}

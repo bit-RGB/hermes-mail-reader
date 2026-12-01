@@ -1,0 +1,81 @@
+{
+  "version": "0.1.5",
+  "home": "C:\\Users\\dell\\AppData\\Local\\hermes",
+  "enabled": true,
+  "file_count": 12,
+  "files": [
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\desktop-plugins\\mail-reader\\plugin.js",
+      "sha256": "603aa451f4a9c96bf07db03fe9ab11e6af728ea20bddea2ed3934c70c02a05a2",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\desktop\\plugin.js",
+      "sha256": "603aa451f4a9c96bf07db03fe9ab11e6af728ea20bddea2ed3934c70c02a05a2",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\plugin.yaml",
+      "sha256": "20ed84b04e59c65bab4c48bf548868b4db1e095ba6f65eb2612f3ea4da4dc07c",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\manifest.json",
+      "sha256": "e57162f6f3d82bc51c4863637d8b0806a058d0c607874a2733d8c4a3275eca27",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\plugin_api.py",
+      "sha256": "d6a8cb8c76417131962b76bee36aad2c737007a3405441edbf948a08e3c2f39e",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\__init__.py",
+      "sha256": "58761694a6e906b307e7b30801f5c0deb74bbc9e58ac61069dd1a9b6fbe5c088",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\cache.py",
+      "sha256": "bf5a33f4042449cf147f950d08a50a05f37b749ae72db982c54fd5d4ac4dce31",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\credentials.py",
+      "sha256": "086274013cd94388e14adf2319ad6bdf0ca3aebcdb4c3090fb49d2a6eb45fbbb",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\errors.py",
+      "sha256": "211438acca8fb48ce50c6e72c151e9b93785a241695a6e0b990bbface02aad26",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\imap_client.py",
+      "sha256": "0c1bc636a8f8154f41e77d01728d37d9ff51269525f6547990b3d09be7849a40",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\parsing.py",
+      "sha256": "350a726f2f2fbc17541729ca15f0ff2e7989b093e2ddf2cb0b47101e2dbd4f07",
+      "matches": true
+    },
+    {
+      "target": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugins\\mail-reader\\dashboard\\mail_reader\\service.py",
+      "sha256": "7b266a3407117d1fe89a80b9dba7cef227f9d622006fdc9884883f9f8d99a821",
+      "matches": true
+    }
+  ],
+  "config_backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\config.yaml.mail-reader-20261030-095122-73b756.bak",
+  "package_backup": "C:\\Users\\dell\\AppData\\Local\\hermes\\plugin-backups\\mail-reader-20261030-095122-73b756",
+  "isolated_installed_api": {
+    "passed": true,
+    "add_preserves_selection": true,
+    "select_readback": true,
+    "cache_then_fixture_refresh": true,
+    "stale_and_missing_scopes_rejected": true
+  },
+  "real_credentials_read": false,
+  "live_provider_tested": false,
+  "host_restarted": false,
+  "live_backend_status": "Live host mounting is not probed; installed API is exercised only in a synthetic temporary home."
+}

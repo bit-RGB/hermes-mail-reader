@@ -1,0 +1,261 @@
+======================================================================
+FAIL: test_add_select_readback_and_no_secret_in_responses (test_multi_accounts.MultiAccountAPITests.test_add_select_readback_and_no_secret_in_responses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 176, in test_add_select_readback_and_no_secret_in_responses
+    self.assertEqual(result.status_code, 200, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 200 : {"detail":"Not Found"}
+
+======================================================================
+FAIL: test_duplicate_and_invalid_input_never_echo_code (test_multi_accounts.MultiAccountAPITests.test_duplicate_and_invalid_input_never_echo_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 187, in test_duplicate_and_invalid_input_never_echo_code
+    self.assertEqual(result.status_code, 400, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 404 != 400 : {"detail":"Not Found"}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/refresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[{"sender":"Bob","address":"b@example.org","subject":"World","date":"2026-10-02T00:00:00+00:00","unread":false,"starred":true,"id":"1c726842de610455:77:2","uid":2},{"sender":"Alice","address":"a@example.org","subject":"Hello","date":"2026-10-01T00:00:00+00:00","unread":true,"starred":false,"id":"1c726842de610455:77:1","uid":1}],"total":2,"page":1,"page_size":50,"counts":{"inbox":2,"unread":1,"starred":1},"last_refresh":"2026-10-29T08:44:53.117049+00:00"}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/messages?account_id=70a2478a5d181f48')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[{"sender":"Bob","address":"b@example.org","subject":"World","date":"2026-10-02T00:00:00+00:00","unread":false,"starred":true,"id":"1c726842de610455:77:2","uid":2},{"sender":"Alice","address":"a@example.org","subject":"Hello","date":"2026-10-01T00:00:00+00:00","unread":true,"starred":false,"id":"1c726842de610455:77:1","uid":1}],"total":2,"page":1,"page_size":50,"counts":{"inbox":2,"unread":1,"starred":1},"last_refresh":"2026-10-29T08:44:53.117049+00:00"}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/search?q=hello&account_id=70a2478a5d181f48')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[{"uid":1,"sender":"Alice","address":"a@example.org","subject":"Hello","date":"2026-10-01T00:00:00+00:00","unread":true,"starred":false,"id":"1c726842de610455:77:1"}],"total":1,"page":1,"page_size":50,"counts":{"inbox":2,"unread":1,"starred":1},"last_refresh":"2026-10-29T08:44:53.117049+00:00"}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/messages/1c726842de610455:77:1/body?account_id=70a2478a5d181f48')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"text":"Body","html":"<p>Body</p>","links":[],"attachments":[],"id":"1c726842de610455:77:1"}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/flags')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"results":[{"id":"1c726842de610455:77:1","ok":true,"unread":false,"starred":false}]}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected) (path='/messages/1c726842de610455:77:1/attachments/1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 200, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"path":"C:\\Users\\dell\\AppData\\Local\\Temp\\tmp2r8d5t3h\\mail-reader\\downloads\\download-1p5_4cg4","name":"safe.txt","size":10}
+
+======================================================================
+FAIL: test_scope_forwarding_and_invalid_null_are_rejected (test_multi_accounts.MultiAccountAPITests.test_scope_forwarding_and_invalid_null_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 203, in test_scope_forwarding_and_invalid_null_are_rejected
+    self.assertEqual(result.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_account_caches_and_same_uid_bodies_are_isolated (test_multi_accounts.MultiAccountTests.test_account_caches_and_same_uid_bodies_are_isolated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 89, in test_account_caches_and_same_uid_bodies_are_isolated
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_add_preserves_selection_credentials_and_never_connects (test_multi_accounts.MultiAccountTests.test_add_preserves_selection_credentials_and_never_connects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 39, in test_add_preserves_selection_credentials_and_never_connects
+    result = self.add_b()
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_atomic_replace_failure_retains_both_accounts (test_multi_accounts.MultiAccountTests.test_atomic_replace_failure_retains_both_accounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 116, in test_atomic_replace_failure_retains_both_accounts
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_corrupt_registry_fails_closed (test_multi_accounts.MultiAccountTests.test_corrupt_registry_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 136, in test_corrupt_registry_fails_closed
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_dpapi_failure_cannot_fall_back_to_cleartext (test_multi_accounts.MultiAccountTests.test_dpapi_failure_cannot_fall_back_to_cleartext)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 127, in test_dpapi_failure_cannot_fall_back_to_cleartext
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_duplicate_add_does_not_replace_code_or_ciphertext (test_multi_accounts.MultiAccountTests.test_duplicate_add_does_not_replace_code_or_ciphertext)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 55, in test_duplicate_add_does_not_replace_code_or_ciphertext
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_first_add_selects_without_network (test_multi_accounts.MultiAccountTests.test_first_add_selects_without_network)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 50, in test_first_add_selects_without_network
+    self.assertTrue(callable(getattr(s, 'add_account', None)), 'missing add_account')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing add_account
+
+======================================================================
+FAIL: test_legacy_save_retains_other_accounts (test_multi_accounts.MultiAccountTests.test_legacy_save_retains_other_accounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 73, in test_legacy_save_retains_other_accounts
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_legacy_single_blob_read_only_until_write_then_retained (test_multi_accounts.MultiAccountTests.test_legacy_single_blob_read_only_until_write_then_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 65, in test_legacy_single_blob_read_only_until_write_then_retained
+    self.assertEqual(self.s.account().get('id'), account_tag(A))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '1c726842de610455'
+
+======================================================================
+FAIL: test_profile_isolation_and_restart_persistence (test_multi_accounts.MultiAccountTests.test_profile_isolation_and_restart_persistence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 142, in test_profile_isolation_and_restart_persistence
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_public_metadata_includes_id_and_no_secrets (test_multi_accounts.MultiAccountTests.test_public_metadata_includes_id_and_no_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 33, in test_public_metadata_includes_id_and_no_secrets
+    self.assertEqual(result.get('id'), account_tag(A))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '1c726842de610455'
+
+======================================================================
+FAIL: test_stale_scope_rejected_before_network_for_every_mail_operation (test_multi_accounts.MultiAccountTests.test_stale_scope_rejected_before_network_for_every_mail_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 103, in test_stale_scope_rejected_before_network_for_every_mail_operation
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+======================================================================
+FAIL: test_unknown_and_malformed_selection_preserve_state (test_multi_accounts.MultiAccountTests.test_unknown_and_malformed_selection_preserve_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 81, in test_unknown_and_malformed_selection_preserve_state
+    self.add_b()
+    ~~~~~~~~~~^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 29, in add_b
+    return self.need('add_account')(B, 'synthetic-code-b')
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 25, in need
+    self.assertTrue(callable(getattr(self.s, name, None)), 'missing multi-account operation: ' + name)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing multi-account operation: add_account
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.788s
+
+FAILED (failures=22)

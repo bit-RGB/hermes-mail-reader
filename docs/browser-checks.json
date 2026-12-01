@@ -1,0 +1,7 @@
+{
+  "renderer": "React 19.2.0 + 真实浏览器 DOM，SDK/REST fixtures",
+  "checks": 12,
+  "pass": 12,
+  "note": "headless 截图 API 返回黑帧，因此保存 DOM 断言而非截图",
+  "result": "tests/frontend-browser-results.json"
+}

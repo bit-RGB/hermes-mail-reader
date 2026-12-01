@@ -1,0 +1,40 @@
+{
+  "renderer": "React/Chromium; mutable in-memory SDK/REST fixtures",
+  "checks": [
+    {
+      "name": "all loaded unread rows can disappear while one server row remains",
+      "ok": true
+    },
+    {
+      "name": "remaining mail is not declared absent",
+      "ok": true
+    },
+    {
+      "name": "resize observer refills empty visible viewport without scroll gesture",
+      "ok": true
+    },
+    {
+      "name": "viewport refill retains the opened reader",
+      "ok": true
+    },
+    {
+      "name": "overlapping live search advances through source pages once",
+      "ok": true,
+      "paths": [
+        "/search?q=x&page=1",
+        "/search?q=x&page=2",
+        "/search?q=x&page=3"
+      ]
+    },
+    {
+      "name": "overlapping search still exposes every original result",
+      "ok": true
+    },
+    {
+      "name": "source end terminates even when deduped count is below new server total",
+      "ok": true,
+      "visible": 5,
+      "serverTotal": 6
+    }
+  ]
+}

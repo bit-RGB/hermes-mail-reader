@@ -1,0 +1,47 @@
+{
+  "estimated_cost_usd": 0.0,
+  "cost_status": "included",
+  "cost_source": "none",
+  "input_tokens": 176055,
+  "output_tokens": 2436,
+  "cache_read_tokens": 131200,
+  "cache_write_tokens": 0,
+  "reasoning_tokens": 163,
+  "total_tokens": 178491,
+  "api_calls": 5,
+  "model": "gpt-6.1-sol-900k",
+  "provider": "openai-codex",
+  "session_id": "local-49037cfb5378b35a05300015a9c90d91a0036bda788d06334e16a28957458374",
+  "completed": true,
+  "partial": false,
+  "interrupted": false,
+  "turn_exit_reason": "text_response(finish_reason=stop)",
+  "failed": false,
+  "service_tier": null,
+  "auxiliary": {
+    "api_calls": 1,
+    "input_tokens": 451,
+    "output_tokens": 36,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reasoning_tokens": 0,
+    "estimated_cost_usd": 0,
+    "total_tokens": 487,
+    "by_task": {
+      "title_generation": {
+        "api_calls": 1,
+        "cache_read_tokens": 0,
+        "cache_write_tokens": 0,
+        "estimated_cost_usd": 0,
+        "input_tokens": 451,
+        "output_tokens": 36,
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "total_including_auxiliary": {
+    "estimated_cost_usd": 0.0,
+    "total_tokens": 178978,
+    "api_calls": 6
+  }
+}

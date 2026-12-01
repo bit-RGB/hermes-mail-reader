@@ -1,0 +1,124 @@
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/messages')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[],"total":0,"page":1,"page_size":50,"counts":{"inbox":0,"unread":0,"starred":0},"last_refresh":null}
+
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/refresh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[{"sender":"Bob","address":"b@example.org","subject":"World","date":"2026-10-02T00:00:00+00:00","unread":false,"starred":true,"id":"70a2478a5d181f48:77:2","uid":2},{"sender":"Alice","address":"a@example.org","subject":"Hello","date":"2026-10-01T00:00:00+00:00","unread":true,"starred":false,"id":"70a2478a5d181f48:77:1","uid":1}],"total":2,"page":1,"page_size":50,"counts":{"inbox":2,"unread":1,"starred":1},"last_refresh":"2026-10-29T09:21:11.984091+00:00"}
+
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/search?q=old-tab')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"items":[{"uid":1,"sender":"Alice","address":"a@example.org","subject":"Hello","date":"2026-10-01T00:00:00+00:00","unread":true,"starred":false,"id":"70a2478a5d181f48:77:1"}],"total":1,"page":1,"page_size":50,"counts":{"inbox":2,"unread":1,"starred":1},"last_refresh":"2026-10-29T09:21:11.984091+00:00"}
+
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/messages/70a2478a5d181f48:77:1/body')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"text":"Body","html":"<p>Body</p>","links":[],"attachments":[],"id":"70a2478a5d181f48:77:1"}
+
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/flags')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"results":[{"id":"70a2478a5d181f48:77:1","ok":true,"unread":false,"starred":false}]}
+
+======================================================================
+FAIL: test_missing_scope_after_switch_is_rejected_at_rest_boundary (test_multi_accounts.MultiAccountAPITests.test_missing_scope_after_switch_is_rejected_at_rest_boundary) (path='/messages/70a2478a5d181f48:77:1/attachments/1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 214, in test_missing_scope_after_switch_is_rejected_at_rest_boundary
+    self.assertEqual(result.status_code, 409, result.text)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 409 : {"path":"C:\\Users\\dell\\AppData\\Local\\Temp\\tmp_xk4_q2u\\mail-reader\\downloads\\download-rw65hgwr","name":"safe.txt","size":10}
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A33270>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 124, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    with self.assertRaises(MailError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: MailError not raised
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A338A0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 126, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    self.assertEqual(cm.exception.code, 'ACCOUNT_SCOPE_REQUIRED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NETWORK_ERROR' != 'ACCOUNT_SCOPE_REQUIRED'
+- NETWORK_ERROR
++ ACCOUNT_SCOPE_REQUIRED
+
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A33480>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 126, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    self.assertEqual(cm.exception.code, 'ACCOUNT_SCOPE_REQUIRED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NETWORK_ERROR' != 'ACCOUNT_SCOPE_REQUIRED'
+- NETWORK_ERROR
++ ACCOUNT_SCOPE_REQUIRED
+
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A335E0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 126, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    self.assertEqual(cm.exception.code, 'ACCOUNT_SCOPE_REQUIRED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NETWORK_ERROR' != 'ACCOUNT_SCOPE_REQUIRED'
+- NETWORK_ERROR
++ ACCOUNT_SCOPE_REQUIRED
+
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A445C0>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 124, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    with self.assertRaises(MailError) as cm:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: MailError not raised
+
+======================================================================
+FAIL: test_missing_scope_in_multi_account_mode_rejects_all_mail_operations (test_multi_accounts.MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations) (call=<function MultiAccountTests.test_missing_scope_in_multi_account_mode_rejects_all_mail_operations.<locals>.<lambda> at 0x000001FDF6A45E80>)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\dell\Desktop\邮件读取插件\tests\test_multi_accounts.py", line 126, in test_missing_scope_in_multi_account_mode_rejects_all_mail_operations
+    self.assertEqual(cm.exception.code, 'ACCOUNT_SCOPE_REQUIRED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NETWORK_ERROR' != 'ACCOUNT_SCOPE_REQUIRED'
+- NETWORK_ERROR
++ ACCOUNT_SCOPE_REQUIRED
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.403s
+
+FAILED (failures=12)

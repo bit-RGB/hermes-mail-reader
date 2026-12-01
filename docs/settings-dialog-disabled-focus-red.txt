@@ -1,0 +1,28 @@
+✖ pending-save dismissal focuses the page when the settings trigger is disabled (26.0348ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.9507
+
+✖ failing tests:
+
+test at tests\frontend-settings-dialog.test.mjs:57:1
+✖ pending-save dismissal focuses the page when the settings trigger is disabled (26.0348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:61:62)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

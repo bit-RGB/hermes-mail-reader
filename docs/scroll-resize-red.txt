@@ -1,0 +1,233 @@
+TAP version 13
+# Subtest: scroll view has no pagination footer, page counts or prev/next controls
+not ok 1 - scroll view has no pagination footer, page counts or prev/next controls
+  ---
+  duration_ms: 20.1971
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:11:41)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: bottom scroll appends all next rows without closing reader or losing selection; end stops
+not ok 2 - bottom scroll appends all next rows without closing reader or losing selection; end stops
+  ---
+  duration_ms: 5.9205
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected one 邮件列表滚动区, got 0. 
+    .mail-reader{display:flex;flex-direction:column;height:100%;min-height:400px;color:var(--ui-text-primary);background:inherit;font:inherit}
+    .mail-reader *{box-sizing:border-box}.mail-reader :is(button,input){font-family:inherit}.mail-reader .mr-tools,.mail-reader .mr-pagination{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+    .mail-reader h2{font-size:17px;margin:0;overflow-wrap:anywhere}.mail-reader p{margin:8px 0}.mail-reader .mr-muted{color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+    .mail-reader .mr-workspace{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,0fr);flex:1;min-height:0;overflow:hidden;transition:grid-template-columns 200ms ease}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:145px minmax(0,1fr) minmax(0,.85fr)}
+    .mail-reader .mr-nav{padding:16px 10px;border-right:1px solid var(--ui-stroke-secondary);display:flex;flex-direction:column;gap:8px;overflow:auto}.mail-reader .mr-nav button{display:flex;align-items:center;width:100%;min-height:28px;padding:6px 8px;justify-content:flex-start;gap:8px;color:var(--ui-text-primary)}.mail-reader .mr-nav button[aria-pressed=true]{background:var(--ui-control-active-background);font-weight:600}.mail-reader .mr-nav-label{white-space:pre}.mail-reader .mr-account{margin-top:auto;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--ui-stroke-secondary)}
+    .mail-reader .mr-list{display:flex;flex-direction:column;min-width:0;min-height:0}.mail-reader .mr-tools{flex-wrap:wrap}.mail-reader .mr-search{display:flex;gap:6px;flex:1}.mail-reader .mr-search input{min-width:70px;flex:1}.mail-reader .mr-search button{background:var(--ui-bg-quaternary);color:var(--ui-text-primary)}
+    .mail-reader .mr-table-scroll{overflow:auto;flex:1;min-height:120px}.mail-reader table{width:100%;border-collapse:collapse;table-layout:fixed}.mail-reader th{color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1}.mail-reader th,.mail-reader td{height:38px;padding:5px 6px;border-bottom:1px solid var(--ui-stroke-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mail-reader th:nth-child(1){width:30px}.mail-reader th:nth-child(2){width:34px}.mail-reader th:nth-child(3){width:100px}.mail-reader th:nth-child(5){width:90px}.mail-reader tr[data-selected=true]{background:var(--ui-control-active-background)}.mail-reader tr[data-unread=true] td:nth-child(3),.mail-reader tr[data-unread=true] td:nth-child(4){font-weight:650}.mail-reader tbody tr{cursor:pointer}.mail-reader tr:focus-visible{outline:2px solid var(--ui-text-secondary);outline-offset:-2px}
+    .mail-reader .mr-star,.mail-reader .mr-star:hover,.mail-reader .mr-star:active,.mail-reader .mr-star[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;padding:0;width:24px;height:26px;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--ui-text-tertiary);cursor:pointer}.mail-reader .mr-star svg{fill:none}.mail-reader .mr-star[aria-pressed=true] svg{color:var(--ui-accent,var(--accent));fill:var(--ui-accent,var(--accent));stroke:var(--ui-accent,var(--accent))}.mail-reader .mr-star:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}.mail-reader .mr-star:disabled{cursor:default;opacity:.5}
+    .mail-reader .mr-pagination{justify-content:space-between;border-top:1px solid var(--ui-stroke-secondary);border-bottom:0}.mail-reader .mr-reader{min-width:0;min-height:0;overflow:hidden;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity 200ms ease,transform 200ms ease}.mail-reader .mr-workspace[data-reader-open=true] .mr-reader{opacity:1;transform:translateX(0);pointer-events:auto}.mail-reader .mr-reader-card{height:calc(100% - 24px);min-height:0;margin:12px;border:1px solid var(--ui-stroke-secondary);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:inherit}.mail-reader .mr-reader-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ui-stroke-secondary);flex-shrink:0}.mail-reader .mr-reader-scroll{overflow:auto;min-height:0;padding:20px;flex:1}.mail-reader .mr-sender{display:flex;align-items:center;gap:10px;margin:18px 0 12px;overflow-wrap:anywhere}.mail-reader .mr-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary)}.mail-reader .mr-reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mail-reader .mr-body{border-top:1px solid var(--ui-stroke-secondary);padding-top:16px;margin-top:16px}.mail-reader .mr-attachments{border-top:1px solid var(--ui-stroke-secondary);margin-top:20px;padding-top:12px}.mail-reader .mr-attachment{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--ui-stroke-secondary);border-radius:6px}.mail-reader .mr-attachment button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+    .mail-reader iframe{border:0;width:100%;height:420px;background:inherit;color:inherit}.mail-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85}.mail-reader .mr-empty{padding:35px 20px;text-align:center;color:var(--ui-text-secondary)}.mail-reader .mr-notice{padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary);color:var(--ui-text-secondary)}.mail-reader .mr-results{max-height:120px;overflow:auto;padding:8px 12px;font-size:12px}.mail-reader .mr-footer{padding:8px 12px;border-top:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-settings{padding:16px;border-bottom:1px solid var(--ui-stroke-secondary);display:grid;gap:10px}.mail-reader .mr-setting-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.mail-reader .mr-setting-fields label{display:grid;gap:5px}
+    @media(max-width:1000px){.mail-reader .mr-workspace{grid-template-columns:115px minmax(0,1fr) minmax(0,0fr)}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:115px minmax(0,1fr) minmax(0,.85fr)}.mail-reader th:nth-child(3){width:78px}.mail-reader th:nth-child(5){width:72px}.mail-reader .mr-setting-fields{grid-template-columns:1fr}.mail-reader .mr-reader-scroll{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
+       邮箱   收件箱 2    未读 1  星标 0 demo@163.com 账号设置  搜索 清空搜索   发件人 标题 日期   发件人 主题 1:1 10/28   发件人 主题 1:2 10/28  共 3 封 · 第 1 / 2 页 ‹ › 1:1 · 成功 邮件详情  主题 1:1 发 发件人 <sender@example.test> 收件人：（邮件未提供） 当前账号 demo@163.com · 2026/10/28 16:00:00 已读 标为未读 已阻止外部资源与主动导航。外链和附件仅由您点击打开 / 下载。 纯文本正文    进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：尚未刷新
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    get (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:46:135)
+    Object.event (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:49:56)
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:17:10)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: duplicate scroll gestures start one request; overlapping page IDs stay unique
+not ok 3 - duplicate scroll gestures start one request; overlapping page IDs stay unique
+  ---
+  duration_ms: 4.0949
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected one 邮件列表滚动区, got 0. 
+    .mail-reader{display:flex;flex-direction:column;height:100%;min-height:400px;color:var(--ui-text-primary);background:inherit;font:inherit}
+    .mail-reader *{box-sizing:border-box}.mail-reader :is(button,input){font-family:inherit}.mail-reader .mr-tools,.mail-reader .mr-pagination{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+    .mail-reader h2{font-size:17px;margin:0;overflow-wrap:anywhere}.mail-reader p{margin:8px 0}.mail-reader .mr-muted{color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+    .mail-reader .mr-workspace{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,0fr);flex:1;min-height:0;overflow:hidden;transition:grid-template-columns 200ms ease}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:145px minmax(0,1fr) minmax(0,.85fr)}
+    .mail-reader .mr-nav{padding:16px 10px;border-right:1px solid var(--ui-stroke-secondary);display:flex;flex-direction:column;gap:8px;overflow:auto}.mail-reader .mr-nav button{display:flex;align-items:center;width:100%;min-height:28px;padding:6px 8px;justify-content:flex-start;gap:8px;color:var(--ui-text-primary)}.mail-reader .mr-nav button[aria-pressed=true]{background:var(--ui-control-active-background);font-weight:600}.mail-reader .mr-nav-label{white-space:pre}.mail-reader .mr-account{margin-top:auto;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--ui-stroke-secondary)}
+    .mail-reader .mr-list{display:flex;flex-direction:column;min-width:0;min-height:0}.mail-reader .mr-tools{flex-wrap:wrap}.mail-reader .mr-search{display:flex;gap:6px;flex:1}.mail-reader .mr-search input{min-width:70px;flex:1}.mail-reader .mr-search button{background:var(--ui-bg-quaternary);color:var(--ui-text-primary)}
+    .mail-reader .mr-table-scroll{overflow:auto;flex:1;min-height:120px}.mail-reader table{width:100%;border-collapse:collapse;table-layout:fixed}.mail-reader th{color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1}.mail-reader th,.mail-reader td{height:38px;padding:5px 6px;border-bottom:1px solid var(--ui-stroke-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mail-reader th:nth-child(1){width:30px}.mail-reader th:nth-child(2){width:34px}.mail-reader th:nth-child(3){width:100px}.mail-reader th:nth-child(5){width:90px}.mail-reader tr[data-selected=true]{background:var(--ui-control-active-background)}.mail-reader tr[data-unread=true] td:nth-child(3),.mail-reader tr[data-unread=true] td:nth-child(4){font-weight:650}.mail-reader tbody tr{cursor:pointer}.mail-reader tr:focus-visible{outline:2px solid var(--ui-text-secondary);outline-offset:-2px}
+    .mail-reader .mr-star,.mail-reader .mr-star:hover,.mail-reader .mr-star:active,.mail-reader .mr-star[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;padding:0;width:24px;height:26px;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--ui-text-tertiary);cursor:pointer}.mail-reader .mr-star svg{fill:none}.mail-reader .mr-star[aria-pressed=true] svg{color:var(--ui-accent,var(--accent));fill:var(--ui-accent,var(--accent));stroke:var(--ui-accent,var(--accent))}.mail-reader .mr-star:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}.mail-reader .mr-star:disabled{cursor:default;opacity:.5}
+    .mail-reader .mr-pagination{justify-content:space-between;border-top:1px solid var(--ui-stroke-secondary);border-bottom:0}.mail-reader .mr-reader{min-width:0;min-height:0;overflow:hidden;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity 200ms ease,transform 200ms ease}.mail-reader .mr-workspace[data-reader-open=true] .mr-reader{opacity:1;transform:translateX(0);pointer-events:auto}.mail-reader .mr-reader-card{height:calc(100% - 24px);min-height:0;margin:12px;border:1px solid var(--ui-stroke-secondary);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:inherit}.mail-reader .mr-reader-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ui-stroke-secondary);flex-shrink:0}.mail-reader .mr-reader-scroll{overflow:auto;min-height:0;padding:20px;flex:1}.mail-reader .mr-sender{display:flex;align-items:center;gap:10px;margin:18px 0 12px;overflow-wrap:anywhere}.mail-reader .mr-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary)}.mail-reader .mr-reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mail-reader .mr-body{border-top:1px solid var(--ui-stroke-secondary);padding-top:16px;margin-top:16px}.mail-reader .mr-attachments{border-top:1px solid var(--ui-stroke-secondary);margin-top:20px;padding-top:12px}.mail-reader .mr-attachment{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--ui-stroke-secondary);border-radius:6px}.mail-reader .mr-attachment button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+    .mail-reader iframe{border:0;width:100%;height:420px;background:inherit;color:inherit}.mail-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85}.mail-reader .mr-empty{padding:35px 20px;text-align:center;color:var(--ui-text-secondary)}.mail-reader .mr-notice{padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary);color:var(--ui-text-secondary)}.mail-reader .mr-results{max-height:120px;overflow:auto;padding:8px 12px;font-size:12px}.mail-reader .mr-footer{padding:8px 12px;border-top:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-settings{padding:16px;border-bottom:1px solid var(--ui-stroke-secondary);display:grid;gap:10px}.mail-reader .mr-setting-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.mail-reader .mr-setting-fields label{display:grid;gap:5px}
+    @media(max-width:1000px){.mail-reader .mr-workspace{grid-template-columns:115px minmax(0,1fr) minmax(0,0fr)}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:115px minmax(0,1fr) minmax(0,.85fr)}.mail-reader th:nth-child(3){width:78px}.mail-reader th:nth-child(5){width:72px}.mail-reader .mr-setting-fields{grid-template-columns:1fr}.mail-reader .mr-reader-scroll{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
+       邮箱   收件箱 2    未读 2  星标 0 demo@163.com 账号设置  搜索 清空搜索   发件人 标题 日期   发件人 主题 1:1 10/28   发件人 主题 1:2 10/28  共 3 封 · 第 1 / 2 页 ‹ ›   进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：尚未刷新
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.get (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:46:135)
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:24:17)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: failed continuation preserves rows and explicit retry loads same page
+not ok 4 - failed continuation preserves rows and explicit retry loads same page
+  ---
+  duration_ms: 4.0386
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected one 邮件列表滚动区, got 0. 
+    .mail-reader{display:flex;flex-direction:column;height:100%;min-height:400px;color:var(--ui-text-primary);background:inherit;font:inherit}
+    .mail-reader *{box-sizing:border-box}.mail-reader :is(button,input){font-family:inherit}.mail-reader .mr-tools,.mail-reader .mr-pagination{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+    .mail-reader h2{font-size:17px;margin:0;overflow-wrap:anywhere}.mail-reader p{margin:8px 0}.mail-reader .mr-muted{color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+    .mail-reader .mr-workspace{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,0fr);flex:1;min-height:0;overflow:hidden;transition:grid-template-columns 200ms ease}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:145px minmax(0,1fr) minmax(0,.85fr)}
+    .mail-reader .mr-nav{padding:16px 10px;border-right:1px solid var(--ui-stroke-secondary);display:flex;flex-direction:column;gap:8px;overflow:auto}.mail-reader .mr-nav button{display:flex;align-items:center;width:100%;min-height:28px;padding:6px 8px;justify-content:flex-start;gap:8px;color:var(--ui-text-primary)}.mail-reader .mr-nav button[aria-pressed=true]{background:var(--ui-control-active-background);font-weight:600}.mail-reader .mr-nav-label{white-space:pre}.mail-reader .mr-account{margin-top:auto;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--ui-stroke-secondary)}
+    .mail-reader .mr-list{display:flex;flex-direction:column;min-width:0;min-height:0}.mail-reader .mr-tools{flex-wrap:wrap}.mail-reader .mr-search{display:flex;gap:6px;flex:1}.mail-reader .mr-search input{min-width:70px;flex:1}.mail-reader .mr-search button{background:var(--ui-bg-quaternary);color:var(--ui-text-primary)}
+    .mail-reader .mr-table-scroll{overflow:auto;flex:1;min-height:120px}.mail-reader table{width:100%;border-collapse:collapse;table-layout:fixed}.mail-reader th{color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1}.mail-reader th,.mail-reader td{height:38px;padding:5px 6px;border-bottom:1px solid var(--ui-stroke-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mail-reader th:nth-child(1){width:30px}.mail-reader th:nth-child(2){width:34px}.mail-reader th:nth-child(3){width:100px}.mail-reader th:nth-child(5){width:90px}.mail-reader tr[data-selected=true]{background:var(--ui-control-active-background)}.mail-reader tr[data-unread=true] td:nth-child(3),.mail-reader tr[data-unread=true] td:nth-child(4){font-weight:650}.mail-reader tbody tr{cursor:pointer}.mail-reader tr:focus-visible{outline:2px solid var(--ui-text-secondary);outline-offset:-2px}
+    .mail-reader .mr-star,.mail-reader .mr-star:hover,.mail-reader .mr-star:active,.mail-reader .mr-star[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;padding:0;width:24px;height:26px;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--ui-text-tertiary);cursor:pointer}.mail-reader .mr-star svg{fill:none}.mail-reader .mr-star[aria-pressed=true] svg{color:var(--ui-accent,var(--accent));fill:var(--ui-accent,var(--accent));stroke:var(--ui-accent,var(--accent))}.mail-reader .mr-star:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}.mail-reader .mr-star:disabled{cursor:default;opacity:.5}
+    .mail-reader .mr-pagination{justify-content:space-between;border-top:1px solid var(--ui-stroke-secondary);border-bottom:0}.mail-reader .mr-reader{min-width:0;min-height:0;overflow:hidden;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity 200ms ease,transform 200ms ease}.mail-reader .mr-workspace[data-reader-open=true] .mr-reader{opacity:1;transform:translateX(0);pointer-events:auto}.mail-reader .mr-reader-card{height:calc(100% - 24px);min-height:0;margin:12px;border:1px solid var(--ui-stroke-secondary);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:inherit}.mail-reader .mr-reader-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ui-stroke-secondary);flex-shrink:0}.mail-reader .mr-reader-scroll{overflow:auto;min-height:0;padding:20px;flex:1}.mail-reader .mr-sender{display:flex;align-items:center;gap:10px;margin:18px 0 12px;overflow-wrap:anywhere}.mail-reader .mr-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary)}.mail-reader .mr-reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mail-reader .mr-body{border-top:1px solid var(--ui-stroke-secondary);padding-top:16px;margin-top:16px}.mail-reader .mr-attachments{border-top:1px solid var(--ui-stroke-secondary);margin-top:20px;padding-top:12px}.mail-reader .mr-attachment{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--ui-stroke-secondary);border-radius:6px}.mail-reader .mr-attachment button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+    .mail-reader iframe{border:0;width:100%;height:420px;background:inherit;color:inherit}.mail-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85}.mail-reader .mr-empty{padding:35px 20px;text-align:center;color:var(--ui-text-secondary)}.mail-reader .mr-notice{padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary);color:var(--ui-text-secondary)}.mail-reader .mr-results{max-height:120px;overflow:auto;padding:8px 12px;font-size:12px}.mail-reader .mr-footer{padding:8px 12px;border-top:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-settings{padding:16px;border-bottom:1px solid var(--ui-stroke-secondary);display:grid;gap:10px}.mail-reader .mr-setting-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.mail-reader .mr-setting-fields label{display:grid;gap:5px}
+    @media(max-width:1000px){.mail-reader .mr-workspace{grid-template-columns:115px minmax(0,1fr) minmax(0,0fr)}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:115px minmax(0,1fr) minmax(0,.85fr)}.mail-reader th:nth-child(3){width:78px}.mail-reader th:nth-child(5){width:72px}.mail-reader .mr-setting-fields{grid-template-columns:1fr}.mail-reader .mr-reader-scroll{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
+       邮箱   收件箱 2    未读 2  星标 0 demo@163.com 账号设置  搜索 清空搜索   发件人 标题 日期   发件人 主题 1:1 10/28   发件人 主题 1:2 10/28  共 3 封 · 第 1 / 2 页 ‹ ›   进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：尚未刷新
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    get (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:46:135)
+    Object.event (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:49:56)
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:30:10)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: filter switch invalidates pending continuation response
+not ok 5 - filter switch invalidates pending continuation response
+  ---
+  duration_ms: 3.4821
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected one 邮件列表滚动区, got 0. 
+    .mail-reader{display:flex;flex-direction:column;height:100%;min-height:400px;color:var(--ui-text-primary);background:inherit;font:inherit}
+    .mail-reader *{box-sizing:border-box}.mail-reader :is(button,input){font-family:inherit}.mail-reader .mr-tools,.mail-reader .mr-pagination{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+    .mail-reader h2{font-size:17px;margin:0;overflow-wrap:anywhere}.mail-reader p{margin:8px 0}.mail-reader .mr-muted{color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+    .mail-reader .mr-workspace{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,0fr);flex:1;min-height:0;overflow:hidden;transition:grid-template-columns 200ms ease}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:145px minmax(0,1fr) minmax(0,.85fr)}
+    .mail-reader .mr-nav{padding:16px 10px;border-right:1px solid var(--ui-stroke-secondary);display:flex;flex-direction:column;gap:8px;overflow:auto}.mail-reader .mr-nav button{display:flex;align-items:center;width:100%;min-height:28px;padding:6px 8px;justify-content:flex-start;gap:8px;color:var(--ui-text-primary)}.mail-reader .mr-nav button[aria-pressed=true]{background:var(--ui-control-active-background);font-weight:600}.mail-reader .mr-nav-label{white-space:pre}.mail-reader .mr-account{margin-top:auto;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--ui-stroke-secondary)}
+    .mail-reader .mr-list{display:flex;flex-direction:column;min-width:0;min-height:0}.mail-reader .mr-tools{flex-wrap:wrap}.mail-reader .mr-search{display:flex;gap:6px;flex:1}.mail-reader .mr-search input{min-width:70px;flex:1}.mail-reader .mr-search button{background:var(--ui-bg-quaternary);color:var(--ui-text-primary)}
+    .mail-reader .mr-table-scroll{overflow:auto;flex:1;min-height:120px}.mail-reader table{width:100%;border-collapse:collapse;table-layout:fixed}.mail-reader th{color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1}.mail-reader th,.mail-reader td{height:38px;padding:5px 6px;border-bottom:1px solid var(--ui-stroke-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mail-reader th:nth-child(1){width:30px}.mail-reader th:nth-child(2){width:34px}.mail-reader th:nth-child(3){width:100px}.mail-reader th:nth-child(5){width:90px}.mail-reader tr[data-selected=true]{background:var(--ui-control-active-background)}.mail-reader tr[data-unread=true] td:nth-child(3),.mail-reader tr[data-unread=true] td:nth-child(4){font-weight:650}.mail-reader tbody tr{cursor:pointer}.mail-reader tr:focus-visible{outline:2px solid var(--ui-text-secondary);outline-offset:-2px}
+    .mail-reader .mr-star,.mail-reader .mr-star:hover,.mail-reader .mr-star:active,.mail-reader .mr-star[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;padding:0;width:24px;height:26px;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--ui-text-tertiary);cursor:pointer}.mail-reader .mr-star svg{fill:none}.mail-reader .mr-star[aria-pressed=true] svg{color:var(--ui-accent,var(--accent));fill:var(--ui-accent,var(--accent));stroke:var(--ui-accent,var(--accent))}.mail-reader .mr-star:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}.mail-reader .mr-star:disabled{cursor:default;opacity:.5}
+    .mail-reader .mr-pagination{justify-content:space-between;border-top:1px solid var(--ui-stroke-secondary);border-bottom:0}.mail-reader .mr-reader{min-width:0;min-height:0;overflow:hidden;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity 200ms ease,transform 200ms ease}.mail-reader .mr-workspace[data-reader-open=true] .mr-reader{opacity:1;transform:translateX(0);pointer-events:auto}.mail-reader .mr-reader-card{height:calc(100% - 24px);min-height:0;margin:12px;border:1px solid var(--ui-stroke-secondary);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:inherit}.mail-reader .mr-reader-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ui-stroke-secondary);flex-shrink:0}.mail-reader .mr-reader-scroll{overflow:auto;min-height:0;padding:20px;flex:1}.mail-reader .mr-sender{display:flex;align-items:center;gap:10px;margin:18px 0 12px;overflow-wrap:anywhere}.mail-reader .mr-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary)}.mail-reader .mr-reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mail-reader .mr-body{border-top:1px solid var(--ui-stroke-secondary);padding-top:16px;margin-top:16px}.mail-reader .mr-attachments{border-top:1px solid var(--ui-stroke-secondary);margin-top:20px;padding-top:12px}.mail-reader .mr-attachment{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--ui-stroke-secondary);border-radius:6px}.mail-reader .mr-attachment button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+    .mail-reader iframe{border:0;width:100%;height:420px;background:inherit;color:inherit}.mail-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85}.mail-reader .mr-empty{padding:35px 20px;text-align:center;color:var(--ui-text-secondary)}.mail-reader .mr-notice{padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary);color:var(--ui-text-secondary)}.mail-reader .mr-results{max-height:120px;overflow:auto;padding:8px 12px;font-size:12px}.mail-reader .mr-footer{padding:8px 12px;border-top:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-settings{padding:16px;border-bottom:1px solid var(--ui-stroke-secondary);display:grid;gap:10px}.mail-reader .mr-setting-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.mail-reader .mr-setting-fields label{display:grid;gap:5px}
+    @media(max-width:1000px){.mail-reader .mr-workspace{grid-template-columns:115px minmax(0,1fr) minmax(0,0fr)}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:115px minmax(0,1fr) minmax(0,.85fr)}.mail-reader th:nth-child(3){width:78px}.mail-reader th:nth-child(5){width:72px}.mail-reader .mr-setting-fields{grid-template-columns:1fr}.mail-reader .mr-reader-scroll{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
+       邮箱   收件箱 2    未读 2  星标 0 demo@163.com 账号设置  搜索 清空搜索   发件人 标题 日期   发件人 主题 1:1 10/28   发件人 主题 1:2 10/28  共 3 封 · 第 1 / 2 页 ‹ ›   进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：尚未刷新
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    get (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:46:135)
+    Object.event (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:49:56)
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:35:10)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: filtered rows removed by read-state do not skip next mail when offsets shift
+not ok 6 - filtered rows removed by read-state do not skip next mail when offsets shift
+  ---
+  duration_ms: 5.2204
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected one 邮件列表滚动区, got 0. 
+    .mail-reader{display:flex;flex-direction:column;height:100%;min-height:400px;color:var(--ui-text-primary);background:inherit;font:inherit}
+    .mail-reader *{box-sizing:border-box}.mail-reader :is(button,input){font-family:inherit}.mail-reader .mr-tools,.mail-reader .mr-pagination{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ui-stroke-secondary)}
+    .mail-reader h2{font-size:17px;margin:0;overflow-wrap:anywhere}.mail-reader p{margin:8px 0}.mail-reader .mr-muted{color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-icon{width:16px;height:16px;flex-shrink:0;vertical-align:middle}
+    .mail-reader .mr-workspace{display:grid;grid-template-columns:145px minmax(0,1fr) minmax(0,0fr);flex:1;min-height:0;overflow:hidden;transition:grid-template-columns 200ms ease}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:145px minmax(0,1fr) minmax(0,.85fr)}
+    .mail-reader .mr-nav{padding:16px 10px;border-right:1px solid var(--ui-stroke-secondary);display:flex;flex-direction:column;gap:8px;overflow:auto}.mail-reader .mr-nav button{display:flex;align-items:center;width:100%;min-height:28px;padding:6px 8px;justify-content:flex-start;gap:8px;color:var(--ui-text-primary)}.mail-reader .mr-nav button[aria-pressed=true]{background:var(--ui-control-active-background);font-weight:600}.mail-reader .mr-nav-label{white-space:pre}.mail-reader .mr-account{margin-top:auto;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--ui-stroke-secondary)}
+    .mail-reader .mr-list{display:flex;flex-direction:column;min-width:0;min-height:0}.mail-reader .mr-tools{flex-wrap:wrap}.mail-reader .mr-search{display:flex;gap:6px;flex:1}.mail-reader .mr-search input{min-width:70px;flex:1}.mail-reader .mr-search button{background:var(--ui-bg-quaternary);color:var(--ui-text-primary)}
+    .mail-reader .mr-table-scroll{overflow:auto;flex:1;min-height:120px}.mail-reader table{width:100%;border-collapse:collapse;table-layout:fixed}.mail-reader th{color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1}.mail-reader th,.mail-reader td{height:38px;padding:5px 6px;border-bottom:1px solid var(--ui-stroke-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mail-reader th:nth-child(1){width:30px}.mail-reader th:nth-child(2){width:34px}.mail-reader th:nth-child(3){width:100px}.mail-reader th:nth-child(5){width:90px}.mail-reader tr[data-selected=true]{background:var(--ui-control-active-background)}.mail-reader tr[data-unread=true] td:nth-child(3),.mail-reader tr[data-unread=true] td:nth-child(4){font-weight:650}.mail-reader tbody tr{cursor:pointer}.mail-reader tr:focus-visible{outline:2px solid var(--ui-text-secondary);outline-offset:-2px}
+    .mail-reader .mr-star,.mail-reader .mr-star:hover,.mail-reader .mr-star:active,.mail-reader .mr-star[aria-pressed=true]{display:inline-flex;align-items:center;justify-content:center;padding:0;width:24px;height:26px;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--ui-text-tertiary);cursor:pointer}.mail-reader .mr-star svg{fill:none}.mail-reader .mr-star[aria-pressed=true] svg{color:var(--ui-accent,var(--accent));fill:var(--ui-accent,var(--accent));stroke:var(--ui-accent,var(--accent))}.mail-reader .mr-star:focus-visible{outline:2px solid var(--ui-accent);outline-offset:1px}.mail-reader .mr-star:disabled{cursor:default;opacity:.5}
+    .mail-reader .mr-pagination{justify-content:space-between;border-top:1px solid var(--ui-stroke-secondary);border-bottom:0}.mail-reader .mr-reader{min-width:0;min-height:0;overflow:hidden;opacity:0;transform:translateX(12px);pointer-events:none;transition:opacity 200ms ease,transform 200ms ease}.mail-reader .mr-workspace[data-reader-open=true] .mr-reader{opacity:1;transform:translateX(0);pointer-events:auto}.mail-reader .mr-reader-card{height:calc(100% - 24px);min-height:0;margin:12px;border:1px solid var(--ui-stroke-secondary);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;background:inherit}.mail-reader .mr-reader-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ui-stroke-secondary);flex-shrink:0}.mail-reader .mr-reader-scroll{overflow:auto;min-height:0;padding:20px;flex:1}.mail-reader .mr-sender{display:flex;align-items:center;gap:10px;margin:18px 0 12px;overflow-wrap:anywhere}.mail-reader .mr-avatar{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--ui-bg-quaternary);color:var(--ui-text-secondary)}.mail-reader .mr-reader-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mail-reader .mr-body{border-top:1px solid var(--ui-stroke-secondary);padding-top:16px;margin-top:16px}.mail-reader .mr-attachments{border-top:1px solid var(--ui-stroke-secondary);margin-top:20px;padding-top:12px}.mail-reader .mr-attachment{display:flex;align-items:center;gap:10px;padding:12px;margin:8px 0;border:1px solid var(--ui-stroke-secondary);border-radius:6px}.mail-reader .mr-attachment button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+    .mail-reader iframe{border:0;width:100%;height:420px;background:inherit;color:inherit}.mail-reader pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85}.mail-reader .mr-empty{padding:35px 20px;text-align:center;color:var(--ui-text-secondary)}.mail-reader .mr-notice{padding:8px 12px;border-bottom:1px solid var(--ui-stroke-secondary);color:var(--ui-text-secondary)}.mail-reader .mr-results{max-height:120px;overflow:auto;padding:8px 12px;font-size:12px}.mail-reader .mr-footer{padding:8px 12px;border-top:1px solid var(--ui-stroke-secondary);color:var(--ui-text-tertiary);font-size:11px}.mail-reader .mr-settings{padding:16px;border-bottom:1px solid var(--ui-stroke-secondary);display:grid;gap:10px}.mail-reader .mr-setting-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}.mail-reader .mr-setting-fields label{display:grid;gap:5px}
+    @media(max-width:1000px){.mail-reader .mr-workspace{grid-template-columns:115px minmax(0,1fr) minmax(0,0fr)}.mail-reader .mr-workspace[data-reader-open=true]{grid-template-columns:115px minmax(0,1fr) minmax(0,.85fr)}.mail-reader th:nth-child(3){width:78px}.mail-reader th:nth-child(5){width:72px}.mail-reader .mr-setting-fields{grid-template-columns:1fr}.mail-reader .mr-reader-scroll{padding:14px}}
+    @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
+       邮箱   收件箱 2    未读 1  星标 0 demo@163.com 账号设置  搜索 清空搜索   发件人 标题 日期   发件人 主题 1:2 10/28  共 2 封 · 第 1 / 1 页 ‹ › 1:1 · 成功 邮件详情  主题 1:1 发 发件人 <sender@example.test> 收件人：（邮件未提供） 当前账号 demo@163.com · 2026/10/28 16:00:00 已读 标为未读 已阻止外部资源与主动导航。外链和附件仅由您点击打开 / 下载。 纯文本正文    进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：尚未刷新
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    get (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:46:135)
+    Object.event (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-harness.mjs:49:56)
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:41:10)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: reader divider supports constrained pointer drag and keyboard without network calls
+not ok 7 - reader divider supports constrained pointer drag and keyboard without network calls
+  ---
+  duration_ms: 3.9051
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:43:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot set properties of undefined (setting 'current')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:46:29)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: closing cancels resize and stale pointer movement cannot change layout ratio
+not ok 8 - closing cancels resize and stale pointer movement cannot change layout ratio
+  ---
+  duration_ms: 4.3256
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:57:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot set properties of undefined (setting 'current')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:59:24)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+# Subtest: sticky header has an explicit opaque theme surface rather than inherited transparency
+not ok 9 - sticky header has an explicit opaque theme surface rather than inherited transparency
+  ---
+  duration_ms: 3.3231
+  type: 'test'
+  location: 'C:\\Users\\dell\\Desktop\\邮件读取插件\\tests\\frontend-scroll-resize.test.mjs:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /background:var\(--mr-surface/. Input:
+    
+    'color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'color:var(--ui-text-tertiary);font-weight:400;text-align:left;position:sticky;top:0;background:inherit;z-index:1'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-scroll-resize.test.mjs:67:107)
+    async Test.run (node:internal/test_runner/test:1208:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:831:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 0
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 107.7037

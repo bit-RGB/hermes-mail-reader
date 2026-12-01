@@ -1,0 +1,301 @@
+{
+  "renderer": "React 19.2.0 + Chromium; SDK/REST fixtures; not live provider",
+  "checks": [
+    {
+      "name": "entry metadata resolves before scoped cache and single refresh",
+      "ok": true,
+      "calls": [
+        {
+          "path": "/account",
+          "method": "GET",
+          "account_id": null
+        },
+        {
+          "path": "/messages?view=inbox&page=1&account_id=aaaaaaaaaaaaaaaa",
+          "method": "GET",
+          "account_id": "aaaaaaaaaaaaaaaa"
+        },
+        {
+          "path": "/refresh",
+          "method": "POST",
+          "account_id": "aaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "name": "account menu opens at current anchor without clipping",
+      "ok": true,
+      "menu": {
+        "x": 10,
+        "y": 655,
+        "w": 260,
+        "h": 83
+      },
+      "anchor": {
+        "x": 10,
+        "y": 742,
+        "w": 124,
+        "h": 31
+      }
+    },
+    {
+      "name": "only current account is checked",
+      "ok": true
+    },
+    {
+      "name": "Escape closes menu and restores anchor focus",
+      "ok": true
+    },
+    {
+      "name": "selection is read back before cache and one refresh",
+      "ok": true,
+      "calls": [
+        {
+          "path": "/accounts/select",
+          "method": "POST",
+          "account_id": "bbbbbbbbbbbbbbbb"
+        },
+        {
+          "path": "/account",
+          "method": "GET",
+          "account_id": null
+        },
+        {
+          "path": "/messages?view=inbox&page=1&account_id=bbbbbbbbbbbbbbbb",
+          "method": "GET",
+          "account_id": "bbbbbbbbbbbbbbbb"
+        },
+        {
+          "path": "/refresh",
+          "method": "POST",
+          "account_id": "bbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "name": "selected account replaces old rows without old detail",
+      "ok": true
+    },
+    {
+      "name": "same-account selection is a network-free close",
+      "ok": true
+    },
+    {
+      "name": "body mounted with sandbox and seen targets the same account",
+      "ok": true
+    },
+    {
+      "name": "settings are inline with added accounts and blank add fields",
+      "ok": true
+    },
+    {
+      "name": "adding account retains selection/body and never refreshes",
+      "ok": true
+    },
+    {
+      "name": "save clears both fields and lists new account",
+      "ok": true
+    },
+    {
+      "name": "new account appears with old selection highlighted",
+      "ok": true
+    },
+    {
+      "name": "newly added account can be selected and refreshed",
+      "ok": true
+    },
+    {
+      "name": "star has no ellipsis and its complete button fits at 150 percent zoom",
+      "ok": true,
+      "overflow": "clip",
+      "cellWidth": 57,
+      "buttonWidth": 36,
+      "scale": 1.5
+    },
+    {
+      "name": "sender/subject keep their normal text ellipsis",
+      "ok": true
+    },
+    {
+      "name": "selected account follows native theme highlight",
+      "ok": true
+    },
+    {
+      "name": "outside pointer closes the anchored menu",
+      "ok": true
+    },
+    {
+      "name": "offline switch keeps only selected account cache",
+      "ok": true
+    },
+    {
+      "name": "overflowing account menu remains open while internally scrolling",
+      "ok": true,
+      "scrollTop": 446,
+      "clientHeight": 278,
+      "scrollHeight": 724
+    },
+    {
+      "name": "native CDP wheel scroll keeps account menu open",
+      "ok": true,
+      "menuOpen": true,
+      "scrollTop": 180
+    },
+    {
+      "name": "native ArrowDown and Enter select next account with verified single refresh",
+      "ok": true,
+      "selected": "third-fixture@163.com",
+      "firstRow": "打开 cccccccccccccccc:77:12",
+      "menuOpen": false,
+      "calls": [
+        {
+          "path": "/accounts/select",
+          "method": "POST",
+          "account_id": "cccccccccccccccc"
+        },
+        {
+          "path": "/account",
+          "method": "GET",
+          "account_id": null
+        },
+        {
+          "path": "/messages?view=inbox&page=1&account_id=cccccccccccccccc",
+          "method": "GET",
+          "account_id": "cccccccccccccccc"
+        },
+        {
+          "path": "/refresh",
+          "method": "POST",
+          "account_id": "cccccccccccccccc"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=aaaaaaaaaaaaaaaa",
+      "method": "GET",
+      "account_id": "aaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "aaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "/accounts/select",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=bbbbbbbbbbbbbbbb",
+      "method": "GET",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/messages/bbbbbbbbbbbbbbbb%3A77%3A12/body?account_id=bbbbbbbbbbbbbbbb",
+      "method": "GET",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/flags",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/accounts",
+      "method": "POST",
+      "account_id": null
+    },
+    {
+      "path": "/accounts/select",
+      "method": "POST",
+      "account_id": "cccccccccccccccc"
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=cccccccccccccccc",
+      "method": "GET",
+      "account_id": "cccccccccccccccc"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "cccccccccccccccc"
+    },
+    {
+      "path": "/accounts/select",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=bbbbbbbbbbbbbbbb",
+      "method": "GET",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=bbbbbbbbbbbbbbbb",
+      "method": "GET",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "bbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "/accounts/select",
+      "method": "POST",
+      "account_id": "cccccccccccccccc"
+    },
+    {
+      "path": "/account",
+      "method": "GET",
+      "account_id": null
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=cccccccccccccccc",
+      "method": "GET",
+      "account_id": "cccccccccccccccc"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST",
+      "account_id": "cccccccccccccccc"
+    }
+  ]
+}

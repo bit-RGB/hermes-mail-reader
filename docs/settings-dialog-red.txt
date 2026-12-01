@@ -1,0 +1,124 @@
+✖ settings opens a controlled SDK dialog with native header and unchanged reader (25.7006ms)
+✖ explicit close clears both private fields and reopening starts blank (6.7963ms)
+✖ SDK controlled dismissal handles Escape and X through shared field cleanup (6.1863ms)
+✖ successful add remains in the dialog with visible status and no refresh or selection (6.1976ms)
+✖ save error is readable inside the modal without leaking the authorization code (5.526ms)
+✖ closing during submitted save is possible and completion does not reopen the dialog (5.0988ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.2428
+
+✖ failing tests:
+
+test at tests\frontend-settings-dialog.test.mjs:18:1
+✖ settings opens a controlled SDK dialog with native header and unchanged reader (25.7006ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:20:37)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend-settings-dialog.test.mjs:24:1
+✖ explicit close clears both private fields and reopening starts blank (6.7963ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:25:63)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend-settings-dialog.test.mjs:29:1
+✖ SDK controlled dismissal handles Escape and X through shared field cleanup (6.1863ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:30:90)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend-settings-dialog.test.mjs:34:1
+✖ successful add remains in the dialog with visible status and no refresh or selection (6.1976ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:35:91)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend-settings-dialog.test.mjs:39:1
+✖ save error is readable inside the modal without leaking the authorization code (5.526ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:40:75)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\frontend-settings-dialog.test.mjs:43:1
+✖ closing during submitted save is possible and completion does not reopen the dialog (5.0988ms)
+  AssertionError [ERR_ASSERTION]: settings must use the SDK Dialog, not an inline section
+  
+  0 !== 1
+  
+      at requireModal (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:15:77)
+      at TestContext.<anonymous> (file:///C:/Users/dell/Desktop/%E9%82%AE%E4%BB%B6%E8%AF%BB%E5%8F%96%E6%8F%92%E4%BB%B6/tests/frontend-settings-dialog.test.mjs:44:95)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

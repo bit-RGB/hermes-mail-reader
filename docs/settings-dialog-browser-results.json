@@ -1,0 +1,172 @@
+{
+  "renderer": "React 19.2 + Chromium; SDK/REST fixtures, not real Hermes mounting",
+  "checks": [
+    {
+      "name": "SDK contract dialog is modal and portaled out of the mail layout",
+      "ok": true
+    },
+    {
+      "name": "opening settings preserves mail layout and performs no requests",
+      "ok": true
+    },
+    {
+      "name": "dialog is centered and bounded by the viewport",
+      "ok": true,
+      "bounds": {
+        "x": 330,
+        "y": 239,
+        "width": 620,
+        "height": 372
+      }
+    },
+    {
+      "name": "initial focus is inside the dialog",
+      "ok": true
+    },
+    {
+      "name": "explicit close dismisses the modal",
+      "ok": true
+    },
+    {
+      "name": "reopening starts with both private fields empty",
+      "ok": true
+    },
+    {
+      "name": "save does not refresh or select and preserves the open message",
+      "ok": true
+    },
+    {
+      "name": "success and new account are readable inside the dialog",
+      "ok": true
+    },
+    {
+      "name": "failed save is visible in the dialog with no secret retained",
+      "ok": true
+    },
+    {
+      "name": "SDK close callback dismisses and returns focus",
+      "ok": true
+    },
+    {
+      "name": "portaled settings follow the host theme",
+      "ok": true
+    },
+    {
+      "name": "portaled settings inherit the host font",
+      "ok": true
+    },
+    {
+      "name": "native Escape dismisses and restores external trigger without closing mail",
+      "ok": true,
+      "closed": true,
+      "focusReturned": true,
+      "readerOpen": "true"
+    },
+    {
+      "name": "375px viewport bounds modal and fields without horizontal overflow",
+      "ok": true,
+      "x": 16,
+      "y": 24,
+      "width": 343,
+      "height": 592,
+      "right": 359,
+      "bottom": 616,
+      "noHorizontalOverflow": true
+    },
+    {
+      "name": "pending-save dismissal focuses the enabled page fallback",
+      "ok": true,
+      "closed": true,
+      "focus": "邮件",
+      "tabIndex": -1,
+      "stillSaving": true
+    },
+    {
+      "name": "submitted save completes without reopening settings",
+      "ok": true,
+      "closed": true,
+      "enabled": true
+    }
+  ],
+  "calls": [
+    {
+      "path": "/account",
+      "method": "GET"
+    },
+    {
+      "path": "/messages?view=inbox&page=1&account_id=aaaaaaaaaaaaaaaa",
+      "method": "GET"
+    },
+    {
+      "path": "/refresh",
+      "method": "POST"
+    },
+    {
+      "path": "/messages/aaaaaaaaaaaaaaaa%3A77%3A1/body?account_id=aaaaaaaaaaaaaaaa",
+      "method": "GET"
+    },
+    {
+      "path": "/accounts",
+      "method": "POST"
+    },
+    {
+      "path": "/accounts",
+      "method": "POST"
+    }
+  ],
+  "native_tab_observation": {
+    "samples": [
+      {
+        "inside": true,
+        "target": "查看已添加账号 aaaaaaaaaaaaaaaa"
+      },
+      {
+        "inside": true,
+        "target": "查看已添加账号 bbbbbbbbbbbbbbbb"
+      },
+      {
+        "inside": true,
+        "target": "邮箱地址"
+      },
+      {
+        "inside": true,
+        "target": "邮箱授权码"
+      },
+      {
+        "inside": true,
+        "target": "保存账号"
+      },
+      {
+        "inside": true,
+        "target": "关闭设置"
+      },
+      {
+        "inside": false,
+        "target": "BODY"
+      },
+      {
+        "inside": true,
+        "target": "关闭弹窗"
+      },
+      {
+        "inside": true,
+        "target": "查看已添加账号 aaaaaaaaaaaaaaaa"
+      },
+      {
+        "inside": true,
+        "target": "查看已添加账号 bbbbbbbbbbbbbbbb"
+      },
+      {
+        "inside": true,
+        "target": "邮箱地址"
+      },
+      {
+        "inside": true,
+        "target": "邮箱授权码"
+      }
+    ],
+    "all_inside": false,
+    "real_sdk_focus_scope_verified": false,
+    "note": "HTML dialog substitute can focus BODY at traversal boundary; strict all-inside assertion failed in the earlier probe. Not a native Hermes SDK FocusScope test."
+  }
+}
