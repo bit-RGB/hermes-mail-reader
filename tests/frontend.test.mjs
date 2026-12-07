@@ -60,7 +60,7 @@ test('plain text commits then marks seen; body failure does not; explicit seen r
 test('server search encodes query; paging is explicit remote read; entry refresh is one-shot',async()=>{
  const h=await mount(backend({'/search?q=A%26B&page=1':()=>listing([message()],{total:60,page_size:1})}));
  await h.event('搜索发件人或标题','onChange',{target:{value:'A&B'}});
- await h.event('搜索表单','onSubmit');assert.ok(h.calls.some(x=>x.path==='/search?q=A%26B&page=1'));
+ await h.event('mail-search-form','onSubmit');assert.ok(h.calls.some(x=>x.path==='/search?q=A%26B&page=1'));
  await h.event('邮件列表滚动区','onScroll',{currentTarget:{scrollHeight:1000,scrollTop:800,clientHeight:200}});assert.ok(h.calls.some(x=>x.path==='/search?q=A%26B&page=2'));
  await h.event('清空搜索');assert.equal(h.calls.filter(x=>x.path==='/refresh'&&x.method==='POST').length,1);
  await h.unmount();
@@ -81,7 +81,7 @@ test('selection races ignore stale body and iframe load; latest list request win
  await h.event('打开 1:1');await h.event('打开 1:2');
  old.resolve({id:'1:1',html:'<p>旧正文</p>',links:[],attachments:[]});await h.flush();assert.doesNotMatch(h.text(),/旧正文/);
  assert.deepEqual(flags(h).map(x=>x.body.ids),[['1:2']]);
- await h.event('搜索发件人或标题','onChange',{target:{value:'slow'}});await h.event('搜索表单','onSubmit');
+ await h.event('搜索发件人或标题','onChange',{target:{value:'slow'}});await h.event('mail-search-form','onSubmit');
  await h.event('清空搜索');search.resolve(listing([message('9:9')]));await h.flush();assert.equal(h.all(n=>n.props['aria-label']==='打开 9:9').length,0);await h.unmount();
 });
 test('attachments capture download before request and save exact backend path; links explicit only',async()=>{

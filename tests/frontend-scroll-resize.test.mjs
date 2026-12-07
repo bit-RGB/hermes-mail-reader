@@ -84,7 +84,7 @@ test('unconfigured cached view never connects for continuation',async()=>{
 });
 test('server search continuation appends its next server page rather than local filtering',async()=>{
  const h=await mount(fixtures({'/search?q=%E4%B8%BB%E9%A2%98&page=1':first,'/search?q=%E4%B8%BB%E9%A2%98&page=2':last}));
- await h.event('搜索发件人或标题','onChange',{target:{value:'主题'}});await h.event('搜索表单','onSubmit');await h.event('打开 1:1');
+ await h.event('搜索发件人或标题','onChange',{target:{value:'主题'}});await h.event('mail-search-form','onSubmit');await h.event('打开 1:1');
  await h.event('邮件列表滚动区','onScroll',bottom);assert.equal(rows(h).length,3);assert.ok(h.calls.some(c=>c.path==='/search?q=%E4%B8%BB%E9%A2%98&page=2'));assert.match(h.text(),/纯文本正文/);await h.unmount();
 });
 test('empty filtered viewport auto-fills remaining unread mail instead of declaring empty',async()=>{
@@ -95,7 +95,7 @@ test('empty filtered viewport auto-fills remaining unread mail instead of declar
 });
 test('overlapping search pages advance by requested page, not unique row count, and finish',async()=>{
  const h=await mount(fixtures({'/search?q=x&page=1':()=>listing([message(),message('1:2')],{page_size:2,total:5}),'/search?q=x&page=2':()=>listing([message('1:2'),message('1:3')],{page:2,page_size:2,total:6}),'/search?q=x&page=3':()=>listing([message('1:4'),message('1:5')],{page:3,page_size:2,total:6})}));
- await h.event('搜索发件人或标题','onChange',{target:{value:'x'}});await h.event('搜索表单','onSubmit');await h.event('邮件列表滚动区','onScroll',bottom);assert.equal(rows(h).length,3);
+ await h.event('搜索发件人或标题','onChange',{target:{value:'x'}});await h.event('mail-search-form','onSubmit');await h.event('邮件列表滚动区','onScroll',bottom);assert.equal(rows(h).length,3);
  await h.event('邮件列表滚动区','onScroll',bottom);assert.equal(rows(h).length,5);h.get('打开 1:5');
  const n=h.calls.length;await h.event('邮件列表滚动区','onScroll',bottom);assert.equal(h.calls.length,n);assert.deepEqual(h.calls.filter(c=>c.path.startsWith('/search')).map(c=>c.path),['/search?q=x&page=1','/search?q=x&page=2','/search?q=x&page=3']);await h.unmount();
 });

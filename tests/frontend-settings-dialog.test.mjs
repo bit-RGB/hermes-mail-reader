@@ -50,7 +50,7 @@ test('closing during submitted save is possible and completion does not reopen t
 test('SDK close autofocus explicitly restores the external settings trigger',async()=>{
  const h=await mount(fixture().handler);await h.event('账号设置');const content=h.get('账号设置弹窗');
  assert.equal(typeof content.props.onCloseAutoFocus,'function','an external button is not a DialogTrigger');
- let focused=0,prevented=false;h.get('邮件').props.ref.current={querySelector:selector=>{assert.equal(selector,'[aria-label="账号设置"]');return {focus:()=>focused++};}};
+ let focused=0,prevented=false;h.get('邮件').props.ref.current={querySelector:selector=>{assert.equal(selector,'[data-mail-settings-trigger]');return {focus:()=>focused++};}};
  content.props.onCloseAutoFocus({preventDefault(){prevented=true;}});assert.equal(focused,1);assert.equal(prevented,true);await h.unmount();
 });
 

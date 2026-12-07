@@ -7,7 +7,7 @@ export async function mount(handler, options = {}) {
   const calls = [], downloads = [], links = [], events = [];
   let dirty = true, root, tree, current, cursor, epoch = 1;
   const instances = new Map();
-  const atom = value => ({ value, get(){return this.value;} });
+  const atom = value => ({ value, get(){return this.value;}, set(next){this.value=next;dirty=true;} });
   const host = {state:{profile:atom('default'),gateway:atom('open')}};
   const react = {
     useState(initial){ const i=cursor++, owner=current; if(!(i in owner.slots)) owner.slots[i]=typeof initial==='function'?initial():initial;
@@ -16,7 +16,7 @@ export async function mount(handler, options = {}) {
     useEffect(fn,deps){const i=cursor++,owner=current,old=owner.slots[i];if(!old || !deps || deps.some((v,j)=>!Object.is(v,old.deps[j]))){owner.slots[i]={deps,cleanup:old?.cleanup};owner.effects.push(()=>{owner.slots[i].cleanup?.();owner.slots[i].cleanup=fn();});}},
   };
   const jsx = (type,props,key) => ({type,props:props||{},key});
-  const sdk = {host, useValue:a=>a.get(), gatewayActivationEpoch:()=>epoch,
+  const sdk = {host, atom, useValue:a=>a.get(), gatewayActivationEpoch:()=>epoch,
     ROUTES_AREA:'routes',SIDEBAR_NAV_AREA:'sidebar',Button:'button',Input:'input',
     captureGatewayFileDownload:()=>{if(options.captureDownloadError)throw Error('unavailable');const captured=epoch;events.push('capture');return async(path,name)=>{downloads.push({path,name,epoch:captured});events.push('save');};}};
   sdk.Dialog=props=>props.open?jsx('sdk-dialog',props):null;
@@ -30,6 +30,18 @@ export async function mount(handler, options = {}) {
   const plugin = await import('data:text/javascript,'+encodeURIComponent(source)+`#${serial}`);
   const registrations=[];
   const ctx={registerMany:r=>registrations.push(...r),rest:async(path,opts={})=>{calls.push({path,...opts});events.push(path);return handler(path,opts,calls);},os:{openExternal:async url=>{links.push(url);return options.openExternalResult ?? true;}}};
+  const prefs = options.prefs ?? new Map([['language', 'zh-CN']]);
+  // Pin the desktop locale for determinism (Node exposes the host's real navigator.language); tests drive language via prefs/options.
+  Object.defineProperty(globalThis, 'navigator', { value: { language: options.locale ?? 'en-US' }, configurable: true, writable: true });
+  ctx.storage = { get: (key, fallback) => prefs.get(key) ?? fallback, set: (key, value) => prefs.set(key, value) };
+  ctx.register = row => {
+    const i=registrations.findIndex(r=>r.id===row.id);
+    if(i<0) registrations.push(row); else registrations[i]=row;
+  };
+  if (options.nativeSettings) ctx.registerSettingsPage = (page) => {
+    if (typeof page.title !== 'string') throw Error('PluginSettingsPage requires a title');
+    return ctx.register({...page, area:'settings'});
+  };
   plugin.default.register(ctx);
   root=registrations.find(r=>r.area==='routes').render;
   const render = (node,path,visited) => {
@@ -52,6 +64,7 @@ export async function mount(handler, options = {}) {
     async event(label,name='onClick',event={}){const n=get(label);if(n.props.disabled)throw Error('Disabled: '+label);const result=n.props[name]?.({preventDefault(){},stopPropagation(){},target:{},currentTarget:{},...event});await flush();return undefined;},
     async scope(profile='other',gateway='open'){host.state.profile.value=profile;host.state.gateway.value=gateway;epoch++;dirty=true;await flush();},
     epochOnly(){epoch++;},
+    async show(area){root=registrations.find(r=>r.area===area).render;dirty=true;await flush();},
     async unmount(){for(const owner of instances.values())owner.slots.forEach(s=>s?.cleanup?.());instances.clear();delete globalThis[id];},
     ...options};
 }

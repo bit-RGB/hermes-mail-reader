@@ -44,7 +44,7 @@ test('account anchor opens an in-place menu with exclusive checked selection',as
 test('switch verifies selection then loads account cache and refreshes exactly once',async()=>{
  const f=fixture(),h=await mount(f.handler);await h.event('打开 '+A+':77:1');
  const before=h.calls.length;await clickAccount(h,B);
- assert.equal(h.all(n=>n.props['data-testid']==='纯文本正文').length,0);
+ assert.equal(h.all(n=>n.props['data-testid']==='mail-plain-body').length,0);
  assert.equal(h.all(n=>n.props['aria-label']==='打开 '+A+':77:1').length,0);
  h.get('打开 '+B+':77:1');
  assert.deepEqual(h.calls.slice(before).map(c=>c.path),['/accounts/select','/account','/messages?view=inbox&page=1&account_id='+B,'/refresh']);
@@ -82,7 +82,7 @@ test('stale download is never offered for saving after switching accounts',async
 });
 test('stale search results cannot replace selected account mail',async()=>{
  const old=deferred(),f=fixture({search:()=>old.promise}),h=await mount(f.handler);
- await h.event('搜索发件人或标题','onChange',{target:{value:'old'}});await h.event('搜索表单','onSubmit');await clickAccount(h,B);
+ await h.event('搜索发件人或标题','onChange',{target:{value:'old'}});await h.event('mail-search-form','onSubmit');await clickAccount(h,B);
  old.resolve(listing([message(A+':77:9',{subject:'旧账号搜索结果'})]));await h.flush();assert.doesNotMatch(h.text(),/旧账号搜索结果/);h.get('打开 '+B+':77:1');await h.unmount();
 });
 test('unverified switch fails closed instead of showing incorrect selected highlight',async()=>{
@@ -119,7 +119,7 @@ test('current account label stays compact with a full email tooltip',async()=>{
 test('all direct mailbox actions retain the account scope',async()=>{
  const f=fixture({body:id=>({id:id+':77:1',text:'fixture',html:'',links:[],attachments:[{id:'x',name:'x'}]})}),h=await mount(f.handler);
  await h.event('星标 '+A+':77:1');await h.event('打开 '+A+':77:1');await h.event('详情标为未读');await h.event('下载附件 x');
- await h.event('搜索发件人或标题','onChange',{target:{value:'unit'}});await h.event('搜索表单','onSubmit');
+ await h.event('搜索发件人或标题','onChange',{target:{value:'unit'}});await h.event('mail-search-form','onSubmit');
  for(const c of h.calls.filter(c=>c.path==='/flags'||c.path.includes('/attachments/')))assert.equal(c.body.account_id,A);
  assert.ok(h.calls.some(c=>c.path.includes('/body?account_id='+A)));assert.ok(h.calls.some(c=>c.path.includes('/search?')&&c.path.endsWith('account_id='+A)));assert.equal(h.downloads.length,1);await h.unmount();
 });

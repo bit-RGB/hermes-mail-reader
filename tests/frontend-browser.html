@@ -4,9 +4,14 @@
 <div class="demo-controls"><b>模拟邮箱 · 无真实网络邮箱</b><button id="switch-theme" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">切换明暗主题</button><button id="switch-profile">切换 profile</button><button id="switch-gateway">切换 gateway</button><button id="offline">切换离线</button><span class="demo-notice">真实 React renderer · SDK/UI 与 REST 为 fixtures · 不填真实授权码</span></div><div id="app">正在载入真实 React（需要 esm.sh 可访问）…</div>
 <script type="module">
 import {createRoot} from 'react-dom/client';
-import plugin from '../plugin/desktop/plugin.js';
+import plugin from '../desktop/plugin.js';
 import {ctx,host,switchEpoch,fixture} from './frontend-browser-sdk.mjs';
-const registrations=[];ctx.registerMany=rows=>registrations.push(...rows);plugin.register(ctx);
+const registrations=[];
+ctx.register=row=>{const i=registrations.findIndex(r=>r.id===row.id);if(i<0) registrations.push(row);else registrations[i]=row;};
+ctx.registerMany=rows=>rows.forEach(ctx.register);
+const harnessLang=new URL(location.href).searchParams.get('language') || 'zh-CN';
+ctx.storage={get:key=>localStorage.getItem(`mail-harness.${key}`) ?? harnessLang,set:(key,value)=>localStorage.setItem(`mail-harness.${key}`,value)};
+plugin.register(ctx);
 createRoot(document.getElementById('app')).render(registrations.find(r=>r.area==='routes').render());
 document.getElementById('switch-profile').onclick=()=>{switchEpoch();host.state.profile.set(host.state.profile.get()==='default'?'alternate':'default');};
 document.getElementById('switch-gateway').onclick=()=>{switchEpoch();host.state.gateway.set(host.state.gateway.get()==='open'?'idle':'open');};

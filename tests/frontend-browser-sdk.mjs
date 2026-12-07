@@ -1,7 +1,7 @@
 // Browser-only SDK stand-in. Never shipped/installed with the plugin.
 import {createElement,useSyncExternalStore,createContext,useContext,useRef,useEffect} from 'react';
 import {createPortal} from 'react-dom';
-const atom=initial=>{let value=initial;const listeners=new Set();return {get:()=>value,set:next=>{value=next;listeners.forEach(fn=>fn());},subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};};
+export const atom=initial=>{let value=initial;const listeners=new Set();return {get:()=>value,set:next=>{value=next;listeners.forEach(fn=>fn());},subscribe:fn=>{listeners.add(fn);return()=>listeners.delete(fn);}};};
 export const host={state:{profile:atom('default'),gateway:atom('open')}};
 export const useValue=atom=>useSyncExternalStore(atom.subscribe,atom.get);
 export const ROUTES_AREA='routes',SIDEBAR_NAV_AREA='sidebar';

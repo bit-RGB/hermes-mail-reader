@@ -24,7 +24,7 @@ test('unavailable external browser capability reports actionable failure',async(
 test('failed refresh preserves confirmed cached list; server search failure never looks like local results',async()=>{
  const h=await mount(backend({'/refresh':()=>{throw {detail:{code:'OFFLINE',message:'离线，请稍后重试'}};},'/search?q=bad&page=1':()=>{throw {detail:{message:'服务器搜索受限'}};}}));
  assert.equal(h.calls.filter(c=>c.path==='/refresh').length,1);assert.equal(h.all(n=>n.props['aria-label']==='打开 1:1').length,1);assert.match(h.text(),/离线/);
- await h.event('搜索发件人或标题','onChange',{target:{value:'bad'}});await h.event('搜索表单','onSubmit');assert.equal(h.all(n=>n.props['aria-label']==='打开 1:1').length,0);assert.match(h.text(),/未退回本地搜索/);await h.unmount();
+ await h.event('搜索发件人或标题','onChange',{target:{value:'bad'}});await h.event('mail-search-form','onSubmit');assert.equal(h.all(n=>n.props['aria-label']==='打开 1:1').length,0);assert.match(h.text(),/未退回本地搜索/);await h.unmount();
 });
 test('nested keyboard and pointer events do not open a row; queued iframe load is stale after selection changes',async()=>{
  const h=await mount(backend({'/messages?view=inbox&page=1':()=>listing([message(),message('1:2')]),'/messages/1%3A1/body':()=>({id:'1:1',html:'<p>正文</p>'})}));
