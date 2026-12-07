@@ -37,27 +37,18 @@ node --check desktop/plugin.js
 
 ## 安装
 
-先在项目目录运行预览，确认输出 home 是当前 profile：
+Install and enable in the active Hermes profile（在当前 Hermes profile 中安装并启用）：
 
 ```bash
-python scripts/install.py
+hermes plugins install https://github.com/bit-RGB/hermes-mail-reader --no-enable
+hermes plugins enable mail-reader
 ```
 
-确认后执行：
+Open **Mail → Account settings → Language** in Hermes Desktop. The default follows the desktop locale (Chinese on zh-* systems, English otherwise); the choice is saved on this desktop and does not change Hermes' language or translate email content.
 
-```bash
-python scripts/install.py --apply
-```
+界面语言默认跟随桌面端系统语言（中文系统为简体中文，其余为英文）；可在 Hermes Desktop 打开 **Mail → Account settings → Language** 随时切换。该选择仅影响插件界面，不改变 Hermes 全局语言或邮件原文。
 
-安装器只向当前 Hermes home 的以下位置写入：
-
-- `plugins/mail-reader/`：Python 插件、dashboard API 及邮件核心。
-- `desktop-plugins/mail-reader/`：桌面 ESM 插件。
-- `config.yaml`：在 `plugins.enabled` 中加入 `mail-reader`，从该插件的 disabled 中移除；保留其他设置、插件及注释。
-
-已有插件文件和 config 会备份，不改其他 profile，不清理已有邮件缓存，不重启网关、不连接邮箱。后台 API 和前端是否载入仍须单独核对。**0.1.4新增多账号后端接口：当前in_process模式下，已加载旧版的Hermes后台需要用户在合适时间重启；单独Reload desktop plugins只更新前端，不等于更新已挂载路由。**安装器不会自动重启。桌面插件可在插件设置页启用或通过命令面板重新加载。
-
-本轮安装与合成端到端回读脚本为`python scripts/verify_installed.py`，结果写入`docs/install-checks-<版本>.json`；它依赖同版本安装记录`docs/install-<版本>-result.json`，只对隔离临时home的测试账号运行，不访问真实邮箱数据。
+升级后如果仍加载旧的后台接口，请在合适时间重启负责该接口的 Hermes 进程。**Reload desktop plugins** 只重载前端，不更新已挂载的后台接口。
 
 ## 配置邮箱
 
