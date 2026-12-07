@@ -1,6 +1,6 @@
 {
   "name": "mail-reader",
-  "label": "邮件",
-  "description": "163 / 126 多账号收件箱，就地切换、进入页收信，本地缓存",
+  "label": "Mail Reader",
+  "description": "NetEase 163 and 126 inbox with account switching, refresh on entry, and a local cache.",
   "api": "plugin_api.py"
 }

@@ -1,19 +1,177 @@
-import { host, useValue, gatewayActivationEpoch, captureGatewayFileDownload, ROUTES_AREA, SIDEBAR_NAV_AREA, Button, Input, Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@hermes/plugin-sdk';
+import { host, atom, useValue, gatewayActivationEpoch, captureGatewayFileDownload, ROUTES_AREA, SIDEBAR_NAV_AREA, Button, Input, Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@hermes/plugin-sdk';
 import { useState, useEffect, useRef } from 'react';
 import { jsx, jsxs } from 'react/jsx-runtime';
 const h = (type, props, key) => (Array.isArray(props?.children) ? jsxs : jsx)(type, props, key);
 
-const EMPTY = { items: [], total: 0, page: 1, page_size: 50, counts: { inbox: 0, unread: 0, starred: 0 }, last_refresh: null };
-const LABELS = { inbox: '收件箱', unread: '未读', starred: '星标' };
-const enc = encodeURIComponent;
-const errorText = error => {
-  // Business messages only: never render request bodies, raw HTTP errors or credentials.
-  const detail = error?.detail || error?.data?.detail || error?.response?.data?.detail;
-  return typeof detail?.message === 'string' ? detail.message : '操作失败，请检查网络、邮箱授权码和客户端服务后重试';
+// Keep both locale bundles inline: Hermes stages this ESM file on its own.
+const STRINGS = {
+  mail: ["Mail", "邮件"],
+  inbox: ["Inbox", "收件箱"],
+  unread: ["Unread", "未读"],
+  starred: ["Starred", "星标"],
+  read: ["Read", "已读"],
+  body: ["Message body", "邮件正文"],
+  isolatedBody: ["Message body (isolated)", "邮件正文（隔离）"],
+  renderingBody: ["Rendering message…", "正在显示正文…"],
+  emptyBody: ["(Empty message)", "（空正文）"],
+  listFailed: ["Could not load the message list", "列表加载失败"],
+  searchFailed: ["Server search failed (no local fallback)", "服务器搜索失败（未退回本地搜索）"],
+  moreFailed: ["Could not load more messages", "继续加载失败"],
+  accountFailed: ["Could not load the account", "账号读取失败"],
+  missingResult: ["The server did not return a result for this message.", "服务器未返回该邮件结果"],
+  bodyMismatch: ["The message ID did not match. Reopen Mail to refresh.", "邮件标识不匹配，请重新进入邮件页面刷新"],
+  bodyFailed: ["Could not load the message body", "正文读取失败"],
+  downloadFailed: ["Could not download the attachment", "附件下载失败"],
+  switchFailed: ["Account switch was not confirmed. Select it again or reopen Mail", "账号切换未确认，请重新选择账号或重新进入邮件页面"],
+  accountRequired: ["Enter a 163 / 126 email address and client authorization code.", "请填写 163 / 126 邮箱地址和客户端授权码"],
+  accountAdded: ["Account added. Select it from the account menu to switch and refresh.", "账号已添加，从当前账号菜单选择后即可切换并刷新"],
+  accountSaved: ["Account saved. Reopen Mail to fetch messages.", "账号已保存，重新进入邮件页面将自动收取邮件"],
+  saveFailed: ["Could not save the account. Re-enter the authorization code", "账号保存失败，请重新填写授权码"],
+  externalUnsupported: ["The system browser is unavailable here. Try again in the desktop app.", "无法打开外部链接：当前环境不支持系统浏览器，请在桌面端重试。"],
+  externalFailed: ["Could not open the external link. Check your default browser.", "无法打开外部链接：请检查系统默认浏览器。"],
+  settingsDialog: ["Account settings dialog", "账号设置弹窗"],
+  settingsForm: ["Account settings form", "账号设置表单"],
+  settingsTitle: ["Account settings · 163 / 126", "账号设置 · 163 / 126"],
+  settingsDescription: ["Manage saved accounts or enter an email address and client authorization code to add one.", "管理已添加账号，或填写邮箱地址和客户端授权码添加账号。"],
+  addedAccounts: ["Saved accounts", "已添加账号"],
+  viewAccount: ["View saved account {0}", "查看已添加账号 {0}"],
+  current: [" · Current", " · 当前"],
+  noAccounts: ["No accounts added", "尚未添加账号"],
+  addAccount: ["Add account", "添加账号"],
+  emailAddress: ["Email address", "邮箱地址"],
+  authorizationField: ["Client authorization code (not your webmail password)", "客户端授权码（非网页登录密码）"],
+  authorizationCode: ["Email authorization code", "邮箱授权码"],
+  saveAccount: ["Save account", "保存账号"],
+  saving: ["Saving…", "保存中…"],
+  privacyNotice: ["Add multiple 163 / 126 accounts. Select an account from the menu to switch and refresh. Windows DPAPI encrypts authorization codes. Mail is cached separately per account, without encryption. Attachments are saved only when you click to download.", "支持多个 163 / 126 账号；添加只保存，从当前账号菜单选择后切换并刷新。授权码由 Windows DPAPI 加密；邮件缓存未加密，按账号隔离保留。附件仅点击下载后另存。"],
+  closeSettings: ["Close settings", "关闭设置"],
+  accountMenu: ["Account list", "账号列表"],
+  switchTo: ["Switch to {0}", "切换到 {0}"],
+  noAccountsHelp: ["No accounts added. Open Account settings to add one.", "尚未添加账号，请打开账号设置"],
+  mailbox: ["Mailbox", "邮箱"],
+  switchAccount: ["Switch account", "切换账号"],
+  switching: ["Switching…", "正在切换…"],
+  noAccountConfigured: ["No account configured", "尚未配置账号"],
+  chooseAccount: ["Choose a saved account", "选择已添加账号"],
+  accountSettings: ["Account settings", "账号设置"],
+  searchLabel: ["Search by sender or subject", "搜索发件人或标题"],
+  searchPlaceholder: ["Search the server inbox by sender or subject", "搜索整个服务器收件箱：发件人 / 标题"],
+  search: ["Search", "搜索"],
+  clearSearch: ["Clear search", "清空搜索"],
+  scrollRegion: ["Message list scroll area", "邮件列表滚动区"],
+  messageList: ["Message list", "邮件列表"],
+  selectAll: ["Select all loaded messages", "全选已加载邮件"],
+  starColumn: ["Starred column", "星标列"],
+  sender: ["Sender", "发件人"],
+  subject: ["Subject", "标题"],
+  date: ["Date", "日期"],
+  openMessage: ["Open {0}", "打开 {0}"],
+  selectMessage: ["Select {0}", "选择 {0}"],
+  starMessage: ["Star {0}", "星标 {0}"],
+  unstar: ["Remove star", "取消星标"],
+  star: ["Add star", "加星标"],
+  noSubject: ["(No subject)", "（无标题）"],
+  retryMore: ["Retry loading", "重试加载"],
+  loading: ["Loading…", "正在加载…"],
+  retryRemaining: ["Retry to load the remaining messages.", "请重试继续加载剩余邮件。"],
+  noMail: ["No messages. Change the filter or search, or reopen Mail to refresh.", "没有邮件。可更改筛选 / 搜索，或重新进入邮件页面刷新。"],
+  setupFirst: ["Add a 163 / 126 account in Account settings, then reopen Mail to fetch messages.", "请先在账号设置中配置 163 / 126 邮箱，重新进入邮件页面将自动收信。"],
+  success: ["Succeeded", "成功"],
+  failedResult: ["Failed: {0}", "失败：{0}"],
+  messageDetails: ["Message details", "邮件详情"],
+  resizeDetails: ["Resize message details", "调整详情宽度"],
+  resizeTip: ["Drag or use the left and right arrow keys to resize", "拖动调整详情宽度，也可使用左右方向键"],
+  closeDetails: ["Close details", "关闭详情"],
+  avatarFallback: ["M", "邮"],
+  recipient: ["To: {0}", "收件人：{0}"],
+  recipientUnknown: ["(Not provided)", "（邮件未提供）"],
+  currentAccount: ["Current account {0} · {1}", "当前账号 {0} · {1}"],
+  markUnreadDetails: ["Mark this message as unread", "详情标为未读"],
+  markUnread: ["Mark as unread", "标为未读"],
+  sandboxNotice: ["External resources and automatic navigation are blocked. Links and attachments open only when you click them.", "已阻止外部资源与主动导航。外链和附件仅由您点击打开 / 下载。"],
+  bodyContent: ["Message content", "正文内容"],
+  retryBody: ["Retry loading message", "重试正文"],
+  loadingBody: ["Loading message body…", "正在加载正文…"],
+  renderFailed: ["Could not display the message. Try again.", "正文显示失败，请重试"],
+  readSyncFailed: ["Message displayed, but read status could not be synced.", "正文已显示，但已读同步失败。"],
+  retryReadSync: ["Retry syncing read status", "重试已读同步"],
+  waitingReadSync: ["Will sync read status after the list loads…", "列表加载完成后同步已读…"],
+  syncingRead: ["Syncing read status…", "正在同步已读…"],
+  openLink: ["Open external link {0}", "打开外部链接 {0}"],
+  attachments: ["Attachments", "附件"],
+  downloadAttachment: ["Download attachment {0}", "下载附件 {0}"],
+  downloading: ["Downloading…", "正在下载…"],
+  footer: ["Fetches mail on entry · Read and star flags sync to the mail server · Bold means unread · Last refreshed: {0}", "进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：{0}"],
+  notRefreshed: ["Not yet", "尚未刷新"],
+  language: ["Language", "界面语言"],
+  errorFallback: ["Operation failed. Check your connection, authorization code, and IMAP settings, then try again.", "操作失败，请检查网络、邮箱授权码和客户端服务后重试"],
+  resultFallback: ["The server did not confirm the change.", "服务器未确认状态"],
 };
-const resultError = error => typeof error === 'string' ? error : error?.message || '服务器未确认状态';
-const dateText = value => { const d = new Date(value); return Number.isNaN(d.valueOf()) ? (value || '—') : d.toLocaleString(); };
-const compactDate = value => { const d = new Date(value); return Number.isNaN(d.valueOf()) ? '—' : d.toLocaleDateString(undefined, { month: '2-digit', day: '2-digit' }); };
+const EN_ERRORS = {
+  ACCOUNT_EXISTS: "This account is already saved. Select it from the account list.",
+  ACCOUNT_NOT_FOUND: "Account not found. Reopen the account list.",
+  ACCOUNT_REQUIRED: "Save an email address and client authorization code in Account settings first.",
+  ACCOUNT_SCOPE_REQUIRED: "Reopen Mail to select an account.",
+  ATTACHMENT_NOT_FOUND: "This attachment is no longer available.",
+  AUTH_FAILED: "Check the authorization code, IMAP access, and client authorization.",
+  CACHE_ERROR: "The mail cache is unavailable. Check disk space and folder permissions.",
+  CREDENTIALS_UNAVAILABLE: "Secure storage is unavailable. Check Windows permissions; no authorization code will be stored in plain text.",
+  DOWNLOAD_FAILED: "Could not write the temporary download file. Check folder permissions.",
+  IMAP_FAILED: "The mail server rejected the request. Check IMAP and account permissions.",
+  INVALID_ACCOUNT: "Enter a supported 163 / 126 email address and a valid client authorization code.",
+  INVALID_ACCOUNT_ID: "Invalid account ID. Select the account again.",
+  INVALID_ATTACHMENT: "Invalid attachment ID.",
+  INVALID_FLAG: "Only read and starred flags are supported.",
+  INVALID_FLAGS: "Select 1–100 messages and change only read or starred status.",
+  INVALID_ID: "Invalid message ID. Reopen Mail to refresh.",
+  INVALID_PAGE: "Invalid mailbox view or page.",
+  INVALID_QUERY: "Enter a search term of up to 500 characters without control characters.",
+  INVALID_REQUEST: "The request must be a valid JSON object.",
+  MESSAGE_INVALID: "The mail server returned malformed or inconsistent message data.",
+  MESSAGE_NOT_FOUND: "The message is no longer available. Refresh the inbox.",
+  MESSAGE_TOO_LARGE: "The message or attachment exceeds the safety size limit.",
+  NETWORK_ERROR: "Could not reach the mail server. Check the connection and IMAP access.",
+  PAYLOAD_TOO_LARGE: "The request is too large.",
+  SEARCH_FAILED: "Server search failed or does not support UTF-8; no local fallback was used.",
+  STALE_ACCOUNT: "The active account changed. Select the account again.",
+  STALE_UID: "The message ID is no longer valid. Refresh the inbox and select the message again.",
+  STORAGE_ERROR: "Local mail storage is unavailable. Check disk space and folder permissions.",
+  SYNC_FAILED: "The mail server did not confirm the change. Refresh and try again.",
+  UIDVALIDITY_INVALID: "The server returned an invalid mailbox identifier. Access was stopped.",
+};
+const translator = locale => (key, ...args) => STRINGS[key][locale === 'zh-CN' ? 1 : 0].replace(/\{(\d+)\}/g, (_, i) => args[i] ?? '');
+const errorDetail = error => {
+  // Business details only: never store raw HTTP errors, request bodies or credentials.
+  const detail = error?.detail || error?.data?.detail || error?.response?.data?.detail;
+  return detail && { code: detail.code, message: detail.message };
+};
+const uiMessage = (key, ...details) => ({ key, detail: details[0], failed: details.length > 0 });
+const errorLabel = (detail, t, locale, fallback) => {
+  if (detail?.code === 'MISSING_RESULT') return t('missingResult');
+  if (detail?.code === 'OPERATION_FAILED') return t('errorFallback');
+  if (locale === 'zh-CN' && typeof detail?.message === 'string') return detail.message;
+  return Object.hasOwn(EN_ERRORS, detail?.code) ? EN_ERRORS[detail.code] : t(fallback);
+};
+const resultError = (detail, t, locale) => errorLabel(typeof detail === 'string' ? { message: detail } : detail, t, locale, 'resultFallback');
+const renderMessage = ({ key, detail, failed }, t, locale) => failed
+  ? `${t(key)}${locale === 'zh-CN' ? '：' : ': '}${errorLabel(detail, t, locale, 'errorFallback')}`
+  : t(key);
+
+function LanguageSetting({ language }) {
+  const locale = useValue(language.value);
+  const label = translator(locale)('language');
+  return h('label', { lang: locale, style: { display: 'flex', gap: 12, alignItems: 'center' }, children: [label,
+    h('select', { 'aria-label': label, value: locale, onChange: event => language.set(event.target.value), style: { font: 'inherit', color: 'var(--ui-text-primary)', background: 'var(--ui-bg-quaternary)', border: '1px solid var(--ui-stroke-secondary)', borderRadius: 4, padding: '4px 8px' }, children: [
+      h('option', { value: 'en', lang: 'en', children: 'English' }),
+      h('option', { value: 'zh-CN', lang: 'zh-CN', children: '简体中文' }),
+    ] }),
+  ] });
+}
+
+const EMPTY = { items: [], total: 0, page: 1, page_size: 50, counts: { inbox: 0, unread: 0, starred: 0 }, last_refresh: null };
+const enc = encodeURIComponent;
+const dateText = (value, locale) => { const d = new Date(value); return Number.isNaN(d.valueOf()) ? (value || '—') : d.toLocaleString(locale); };
+const compactDate = (value, locale) => { const d = new Date(value); return Number.isNaN(d.valueOf()) ? '—' : d.toLocaleDateString(locale, { month: '2-digit', day: '2-digit' }); };
 const button = (label, onClick, disabled = false, text = label, extra = {}) => h(Button, { variant: 'ghost', size: 'sm', type: 'button', 'aria-label': label, onClick, disabled, children: text, ...extra });
 // Native SVGs keep the plugin independent of optional SDK icon exports.
 const ICON_PATHS = {
@@ -42,7 +200,7 @@ const styles = `
 @media(prefers-reduced-motion:reduce){.mail-reader .mr-workspace,.mail-reader .mr-reader{transition-duration:0s;transform:none}}
 `;
 
-function ThemedHtmlBody({ html, onRendered, onError }) {
+function ThemedHtmlBody({ html, onRendered, onError, t }) {
   const container = useRef(null);
   const [layoutReady, setLayoutReady] = useState(() => typeof window === 'undefined');
   const [palette, setPalette] = useState({ foreground: 'CanvasText', background: 'Canvas', fontFamily: 'sans-serif', fontSize: 'medium' });
@@ -78,24 +236,26 @@ function ThemedHtmlBody({ html, onRendered, onError }) {
   // Only this random-nonce, host-generated style is permitted. Email CSS stays blocked.
   const policy = nonce ? CSP.replace("style-src 'none'", `style-src 'nonce-${nonce}'`) : CSP;
   const theme = nonce ? `<style nonce="${nonce}">html,body{margin:0;background:${palette.background};color:${palette.foreground};font-family:${palette.fontFamily};font-size:${palette.fontSize};line-height:1.85;overflow-wrap:anywhere}p{margin:0 0 12px}</style>` : '';
-  return h('div', { ref: container, children: layoutReady ? h('iframe', { 'aria-label': '邮件正文', title: '邮件正文（隔离）', sandbox: '', referrerPolicy: 'no-referrer', srcDoc: `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">${theme}</head><body>${html}</body></html>`, onLoad: onRendered, onError }, `${palette.foreground}:${palette.background}:${palette.fontFamily}:${palette.fontSize}`) : h('p', { className: 'mr-muted', children: '正在显示正文…' }) });
+  return h('div', { ref: container, children: layoutReady ? h('iframe', { 'aria-label': t('body'), title: t('isolatedBody'), sandbox: '', referrerPolicy: 'no-referrer', srcDoc: `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">${theme}</head><body>${html}</body></html>`, onLoad: onRendered, onError }, `${palette.foreground}:${palette.background}:${palette.fontFamily}:${palette.fontSize}`) : h('p', { className: 'mr-muted', children: t('renderingBody') }) });
 }
 
-function PlainBody({ text, onRendered }) {
+function PlainBody({ text, onRendered, t }) {
   useEffect(() => { onRendered(); }, []);
-  return h('pre', { 'data-testid': '纯文本正文', children: text || '（空正文）' });
+  return h('pre', { 'data-testid': 'mail-plain-body', children: text || t('emptyBody') });
 }
 
-export function MailPage({ ctx }) {
+export function MailPage({ ctx, language }) {
   const [, forceScopeRead] = useState(0);
   const profile = useValue(host.state.profile);
   const gateway = useValue(host.state.gateway);
   const epoch = gatewayActivationEpoch();
   // A keyed child drops *all* cached data/password/selection on route or socket scope changes.
-  return h(MailScope, { ctx, profile, gateway, epoch, recoverScope: () => forceScopeRead(n => n + 1) }, JSON.stringify([profile, gateway, epoch]));
+  return h(MailScope, { ctx, language, profile, gateway, epoch, recoverScope: () => forceScopeRead(n => n + 1) }, JSON.stringify([profile, gateway, epoch]));
 }
 
-function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
+function MailScope({ ctx, language, profile, gateway, epoch, recoverScope }) {
+  const locale = useValue(language.value);
+  const t = translator(locale);
   const [account, setAccount] = useState(null);
   const [accountMenu, setAccountMenu] = useState(false), [switching, setSwitching] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ left: 12, bottom: 64, maxHeight: 260, width: 240 });
@@ -181,7 +341,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       const data = await mailRest(path, refresh ? { method: 'POST', body: {} } : {}, rev);
       if (live(rev) && token === listToken.current) setList({ ...data, nextPage: data.page + 1, endReached: data.page * data.page_size >= data.total });
     } catch (error) {
-      if (live(rev) && token === listToken.current) setNotice(`${targetSearch ? '服务器搜索失败（未退回本地搜索）' : '列表加载失败'}：${errorText(error)}`);
+      if (live(rev) && token === listToken.current) setNotice(uiMessage(targetSearch ? 'searchFailed' : 'listFailed', errorDetail(error)));
     } finally { if (live(rev) && token === listToken.current) { continuationVersion.current++; listLoadLock.current = false; setListBusy(false); } }
   }
 
@@ -206,7 +366,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
         return { ...previous, ...data, items, pageItems, nextPage: nextPage + 1, endReached: nextPage * data.page_size >= data.total };
       });
     } catch (error) {
-      if (live(rev) && token === listToken.current && moreLock.current === request) setMoreError(`继续加载失败：${errorText(error)}`);
+      if (live(rev) && token === listToken.current && moreLock.current === request) setMoreError(uiMessage('moreFailed', errorDetail(error)));
     } finally {
       if (live(rev) && moreLock.current === request) { continuationVersion.current++; moreLock.current = null; setMoreBusy(false); }
     }
@@ -294,7 +454,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       if (data.configured && live(rev) && entryListToken === listToken.current && entryBodyToken === bodyToken.current && !switchLock.current) {
         await loadList('inbox', '', 1, false, true, rev);
       }
-    }).catch(error => { if (live(rev)) setNotice(`账号读取失败：${errorText(error)}`); });
+    }).catch(error => { if (live(rev)) setNotice(uiMessage('accountFailed', errorDetail(error))); });
     return () => { active.current = false; revision.current++; bodyToken.current++; listToken.current++; };
   }, []);
 
@@ -308,7 +468,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
     try {
       const data = await mailRest('/flags', { method: 'POST', body: { ids, flag, value } }, rev);
       if (!live(rev)) return false;
-      const confirmed = ids.map(id => data.results?.find(r => r.id === id) || { id, ok: false, error: { message: '服务器未返回该邮件结果' } });
+      const confirmed = ids.map(id => data.results?.find(r => r.id === id) || { id, ok: false, error: { code: 'MISSING_RESULT' } });
       setResults(confirmed);
       if (pageToken === listToken.current) {
         setList(previous => {
@@ -340,7 +500,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       return ok;
     } catch (error) {
       if (live(rev)) {
-        setResults(ids.map(id => ({ id, ok: false, error: { message: errorText(error) } })));
+        setResults(ids.map(id => ({ id, ok: false, error: errorDetail(error) ?? { code: 'OPERATION_FAILED' } })));
         if (autoToken !== null && autoToken === bodyToken.current) setReadState('failed');
       }
       return false;
@@ -369,10 +529,10 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
     try {
       const body = await mailRest(`/messages/${enc(message.id)}/body`, {}, rev);
       if (live(rev) && token === bodyToken.current) {
-        if (body.id !== message.id) { setBodyError('邮件标识不匹配，请重新进入邮件页面刷新'); return; }
+        if (body.id !== message.id) { setBodyError(uiMessage('bodyMismatch')); return; }
         setDetail({ body, token, message });
       }
-    } catch (error) { if (live(rev) && token === bodyToken.current) setBodyError(`正文读取失败：${errorText(error)}`); }
+    } catch (error) { if (live(rev) && token === bodyToken.current) setBodyError(uiMessage('bodyFailed', errorDetail(error))); }
   }
 
   async function download(attachment, loaded) {
@@ -384,7 +544,7 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       const save = captureGatewayFileDownload();
       const file = await mailRest(`/messages/${enc(loaded.message.id)}/attachments/${enc(attachment.id)}`, { method: 'POST', body: {} }, rev);
       if (live(rev) && readerOpenRef.current && loaded.token === bodyToken.current) await save(file.path, file.name);
-    } catch (error) { if (live(rev) && readerOpenRef.current && loaded.token === bodyToken.current) setNotice(`附件下载失败：${errorText(error)}`); }
+    } catch (error) { if (live(rev) && readerOpenRef.current && loaded.token === bodyToken.current) setNotice(uiMessage('downloadFailed', errorDetail(error))); }
     finally { if (live(rev)) { downloadLock.current = false; setDownloading(''); } }
   }
 
@@ -456,13 +616,13 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       await loadList('inbox', '', 1, false, false, rev);
       if (live(rev)) await loadList('inbox', '', 1, false, true, rev);
     } catch (error) {
-      if (live(rev)) { accountRef.current = null; setAccount({ ...previous, id: '', email: '', configured: false }); setNotice(`账号切换未确认，请重新选择账号或重新进入邮件页面：${errorText(error)}`); }
+      if (live(rev)) { accountRef.current = null; setAccount({ ...previous, id: '', email: '', configured: false }); setNotice(uiMessage('switchFailed', errorDetail(error))); }
     } finally { if (live(rev)) { switchLock.current = false; setSwitching(false); } }
   }
 
   async function saveAccount() {
     if (!live() || !accountRef.current || saveLock.current || switchLock.current || flagsLock.current || downloadLock.current) return;
-    if (!/^[^\s@]+@(163|126)\.com$/.test(email) || !password) { setNotice('请填写 163 / 126 邮箱地址和客户端授权码'); return; }
+    if (!/^[^\s@]+@(163|126)\.com$/.test(email) || !password) { setNotice(uiMessage('accountRequired')); return; }
     saveLock.current = true; setSaving(true);
     const rev = revision.current, previousId = accountRef.current.id, secret = password;
     setPassword('');
@@ -473,12 +633,14 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
       if (!data.accounts?.some(item => item.email === email)) throw new Error('Unverified account addition');
       if (previousId && previousId !== data.id) { clearDetail(); setList(EMPTY); setChecked([]); setResults([]); listToken.current++; continuationVersion.current++; }
       accountRef.current = data; setAccount(data); setEmail('');
-      setNotice(previousId ? '账号已添加，从当前账号菜单选择后即可切换并刷新' : '账号已保存，重新进入邮件页面将自动收取邮件');
-    } catch (error) { if (live(rev)) setNotice(`账号保存失败，请重新填写授权码：${errorText(error)}`); }
+      setNotice(uiMessage(previousId ? 'accountAdded' : 'accountSaved'));
+    } catch (error) { if (live(rev)) setNotice(uiMessage('saveFailed', errorDetail(error))); }
     finally { if (live(rev)) { saveLock.current = false; setSaving(false); setPassword(''); } }
   }
 
   const disabled = flagBusy || saving || switching || !account;
+  // Wait for the initial identity lookup; after a failure only UI preferences are available.
+  const settingsDisabled = saving || switching || (!account && notice?.key !== 'accountFailed');
   const selectedIds = checked.filter(id => list.items.some(m => m.id === id));
   const closeSettings = () => { setSettings(false); setPassword(''); setEmail(''); };
   const toggleSettings = () => { if (!live()) return; closeAccountMenu(); setPassword(''); setEmail(''); setSettings(!settings); };
@@ -487,119 +649,119 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
     const rev = revision.current;
     try {
       const opened = await ctx.os.openExternal(link.url);
-      if (opened === false && live(rev)) setNotice('无法打开外部链接：当前环境不支持系统浏览器，请在桌面端重试。');
+      if (opened === false && live(rev)) setNotice(uiMessage('externalUnsupported'));
     } catch {
-      if (live(rev)) setNotice('无法打开外部链接：请检查系统默认浏览器。');
+      if (live(rev)) setNotice(uiMessage('externalFailed'));
     }
   };
 
-  return h('section', { ref: rootRef, className: 'mail-reader', 'aria-label': '邮件', tabIndex: -1, children: [
+  return h('section', { ref: rootRef, className: 'mail-reader', lang: locale, 'aria-label': t('mail'), tabIndex: -1, children: [
     h('style', { children: styles }),
     h(Dialog, { open: settings, onOpenChange: open => { if (!open) closeSettings(); }, children:
-      h(DialogContent, { 'aria-label': '账号设置弹窗', onCloseAutoFocus: event => { event.preventDefault(); const root = rootRef.current, trigger = root?.querySelector('[aria-label="账号设置"]'); (trigger && !trigger.disabled ? trigger : root)?.focus(); }, style: { width: 'min(620px, calc(100vw - 32px))', maxWidth: 620, maxHeight: 'calc(100dvh - 48px)', overflowY: 'auto', font: 'inherit' }, children:
-        h('section', { className: 'mail-reader mr-settings', 'aria-label': '账号设置表单', style: { height: 'auto', minHeight: 0, padding: 0, border: 0, gap: 12 }, children: [
-      h(DialogHeader, { children: [h(DialogTitle, { children: '账号设置 · 163 / 126' }), h(DialogDescription, { children: '管理已添加账号，或填写邮箱地址和客户端授权码添加账号。' })] }),
-      notice && h('div', { className: 'mr-notice', role: 'status', children: notice }),
-      h('section', { 'aria-label': '已添加账号', className: 'mr-added-accounts', children: [
-        h('strong', { children: '已添加账号' }),
-        ...(account?.accounts || []).map(item => button(`查看已添加账号 ${item.id}`, () => selectAccount(item.id), saving || switching,
-          `${item.email}${account?.id === item.id ? ' · 当前' : ''}`, { className: 'mr-added-account', 'aria-pressed': account?.id === item.id })),
-        !account?.accounts?.length && h('span', { className: 'mr-muted', children: '尚未添加账号' })
+      h(DialogContent, { 'aria-label': t('settingsDialog'), onCloseAutoFocus: event => { event.preventDefault(); const root = rootRef.current, trigger = root?.querySelector('[data-mail-settings-trigger]'); (trigger && !trigger.disabled ? trigger : root)?.focus(); }, style: { width: 'min(620px, calc(100vw - 32px))', maxWidth: 620, maxHeight: 'calc(100dvh - 48px)', overflowY: 'auto', font: 'inherit' }, children:
+        h('section', { className: 'mail-reader mr-settings', lang: locale, 'aria-label': t('settingsForm'), style: { height: 'auto', minHeight: 0, padding: 0, border: 0, gap: 12 }, children: [
+      h(DialogHeader, { children: [h(DialogTitle, { children: t('settingsTitle') }), h(DialogDescription, { children: t('settingsDescription') })] }),
+      notice && h('div', { className: 'mr-notice', role: 'status', children: renderMessage(notice, t, locale) }),
+      h(LanguageSetting, { language }),
+      h('section', { 'aria-label': t('addedAccounts'), className: 'mr-added-accounts', children: [
+        h('strong', { children: t('addedAccounts') }),
+        ...(account?.accounts || []).map(item => button(t('viewAccount', item.id), () => selectAccount(item.id), saving || switching,
+          `${item.email}${account?.id === item.id ? t('current') : ''}`, { className: 'mr-added-account', 'aria-pressed': account?.id === item.id })),
+        !account?.accounts?.length && h('span', { className: 'mr-muted', children: t('noAccounts') })
       ] }),
-      h('strong', { children: '添加账号' }),
+      h('strong', { children: t('addAccount') }),
       h('div', { className: 'mr-setting-fields', children: [
-        h('label', { children: ['邮箱地址', h(Input, { 'aria-label': '邮箱地址', type: 'email', value: email, disabled: saving || switching, autoComplete: 'off', onChange: e => setEmail(e.target.value) })] }),
-        h('label', { children: ['客户端授权码（非网页登录密码）', h(Input, { 'aria-label': '邮箱授权码', type: 'password', value: password, disabled: saving || switching, autoComplete: 'new-password', onChange: e => setPassword(e.target.value) })] }),
-        button('保存账号', saveAccount, disabled || Boolean(downloading), saving ? '保存中…' : '保存账号')
+        h('label', { children: [t('emailAddress'), h(Input, { 'aria-label': t('emailAddress'), type: 'email', value: email, disabled: saving || switching || !account, autoComplete: 'off', onChange: e => setEmail(e.target.value) })] }),
+        h('label', { children: [t('authorizationField'), h(Input, { 'aria-label': t('authorizationCode'), type: 'password', value: password, disabled: saving || switching || !account, autoComplete: 'new-password', onChange: e => setPassword(e.target.value) })] }),
+        button(t('saveAccount'), saveAccount, disabled || Boolean(downloading), saving ? t('saving') : t('saveAccount'))
       ] }),
-      h('p', { className: 'mr-muted', children: '支持多个 163 / 126 账号；添加只保存，从当前账号菜单选择后切换并刷新。授权码由 Windows DPAPI 加密；邮件缓存未加密，按账号隔离保留。附件仅点击下载后另存。' }),
-      account?.cache_notice && h('p', { className: 'mr-muted', children: account.cache_notice }),
-      button('关闭设置', closeSettings)
+      h('p', { className: 'mr-muted', children: t('privacyNotice') }),
+      button(t('closeSettings'), closeSettings)
     ] })
       })
     }),
-    accountMenu && h('div', { ref: accountMenuRef, className: 'mr-account-popup', role: 'menu', 'aria-label': '账号列表', style: menuPosition, onKeyDown: accountMenuKey, children: [
-      ...(account?.accounts || []).map(item => button(`切换到 ${item.id}`, () => selectAccount(item.id), saving || switching,
+    accountMenu && h('div', { ref: accountMenuRef, className: 'mr-account-popup', role: 'menu', 'aria-label': t('accountMenu'), style: menuPosition, onKeyDown: accountMenuKey, children: [
+      ...(account?.accounts || []).map(item => button(t('switchTo', item.id), () => selectAccount(item.id), saving || switching,
         [h('span', { className: 'mr-account-label', children: item.email }), h('span', { 'aria-hidden': true, children: account?.id === item.id ? '✓' : '' })],
         { className: 'mr-account-option', role: 'menuitemradio', 'aria-checked': account?.id === item.id })),
-      !account?.accounts?.length && h('p', { className: 'mr-muted', children: '尚未添加账号，请打开账号设置' })
+      !account?.accounts?.length && h('p', { className: 'mr-muted', children: t('noAccountsHelp') })
     ] }),
-    !settings && notice && h('div', { className: 'mr-notice', role: 'status', children: notice }),
+    !settings && notice && h('div', { className: 'mr-notice', role: 'status', children: renderMessage(notice, t, locale) }),
     h('div', { ref: workspaceRef, className: 'mr-workspace', 'data-reader-open': readerOpen, 'data-resizing': resizing, style: { '--mr-list-fr': `${1 - readerShare}fr`, '--mr-reader-fr': `${readerShare}fr` }, children: [
       h('aside', { className: 'mr-nav', children: [
-        h('span', { className: 'mr-muted', children: '邮箱' }),
-        ...Object.entries(LABELS).map(([key, label]) => button(label, () => { setQuery(''); void loadList(key, '', 1); }, disabled, [icon(key), h('span', { className: 'mr-nav-label', children: label }), h('span', { className: 'mr-muted', style: { marginLeft: 'auto' }, children: list.counts[key] ?? 0 })], { 'aria-pressed': view === key && !search, style: { color: 'var(--ui-text-primary)', ...(view === key && !search ? { background: 'var(--ui-control-active-background)' } : {}) } })),
-        h('div', { className: 'mr-account', children: [button('切换账号', toggleAccountMenu, saving || switching || !account, [h('span', { className: 'mr-account-label', children: switching ? '正在切换…' : account?.email || '尚未配置账号' }), h('span', { 'aria-hidden': true, children: '⌄' })], { 'aria-haspopup': 'menu', 'aria-expanded': accountMenu, title: account?.email || '选择已添加账号' }), button('账号设置', toggleSettings, saving || switching || !account)] })
+        h('span', { className: 'mr-muted', children: t('mailbox') }),
+        ...['inbox', 'unread', 'starred'].map(key => button(t(key), () => { setQuery(''); void loadList(key, '', 1); }, disabled, [icon(key), h('span', { className: 'mr-nav-label', children: t(key) }), h('span', { className: 'mr-muted', style: { marginLeft: 'auto' }, children: list.counts[key] ?? 0 })], { 'aria-pressed': view === key && !search, style: { color: 'var(--ui-text-primary)', ...(view === key && !search ? { background: 'var(--ui-control-active-background)' } : {}) } })),
+        h('div', { className: 'mr-account', children: [button(t('switchAccount'), toggleAccountMenu, saving || switching || !account, [h('span', { className: 'mr-account-label', children: switching ? t('switching') : account?.email || t('noAccountConfigured') }), h('span', { 'aria-hidden': true, children: '⌄' })], { 'aria-haspopup': 'menu', 'aria-expanded': accountMenu, title: account?.email || t('chooseAccount') }), button(t('accountSettings'), toggleSettings, settingsDisabled, t('accountSettings'), { 'data-mail-settings-trigger': '' })] })
       ] }),
       h('main', { className: 'mr-list', children: [
         h('div', { className: 'mr-tools', children: [
-          h('form', { className: 'mr-search', 'data-testid': '搜索表单', onSubmit: event => { event.preventDefault(); if (!disabled) void loadList(view, query.trim(), 1); }, children: [
-            h(Input, { 'aria-label': '搜索发件人或标题', placeholder: '搜索整个服务器收件箱：发件人 / 标题', value: query, onChange: e => setQuery(e.target.value) }),
-            h(Button, { variant: 'ghost', size: 'sm', type: 'submit', disabled: disabled || !account?.configured, children: '搜索' })
+          h('form', { className: 'mr-search', 'data-testid': 'mail-search-form', onSubmit: event => { event.preventDefault(); if (!disabled) void loadList(view, query.trim(), 1); }, children: [
+            h(Input, { 'aria-label': t('searchLabel'), placeholder: t('searchPlaceholder'), value: query, onChange: e => setQuery(e.target.value) }),
+            h(Button, { variant: 'ghost', size: 'sm', type: 'submit', disabled: disabled || !account?.configured, children: t('search') })
           ] }),
-          button('清空搜索', () => { setQuery(''); void loadList(view, '', 1); }, disabled)
+          button(t('clearSearch'), () => { setQuery(''); void loadList(view, '', 1); }, disabled)
         ] }),
-        h('div', { ref: scrollRef, className: 'mr-table-scroll', 'aria-label': '邮件列表滚动区', 'aria-busy': listBusy || moreBusy, onScroll: event => { const el = event.currentTarget; if (el.scrollHeight - el.scrollTop - el.clientHeight < 96) void loadMore(); }, children: [
-          h('table', { 'aria-label': '邮件列表', children: [
+        h('div', { ref: scrollRef, className: 'mr-table-scroll', 'aria-label': t('scrollRegion'), 'aria-busy': listBusy || moreBusy, onScroll: event => { const el = event.currentTarget; if (el.scrollHeight - el.scrollTop - el.clientHeight < 96) void loadMore(); }, children: [
+          h('table', { 'aria-label': t('messageList'), children: [
             h('thead', { children: h('tr', { children: [
-              h('th', { children: h('input', { type: 'checkbox', 'aria-label': '全选已加载邮件', disabled: disabled || !list.items.length, checked: list.items.length > 0 && selectedIds.length === list.items.length, onChange: e => setChecked(e.target.checked ? list.items.map(m => m.id) : []) }) }),
-              h('th', { children: h('span', { 'aria-label': '星标列', children: icon('starred') }) }), h('th', { children: '发件人' }), h('th', { children: '标题' }), h('th', { children: '日期' })
+              h('th', { children: h('input', { type: 'checkbox', 'aria-label': t('selectAll'), disabled: disabled || !list.items.length, checked: list.items.length > 0 && selectedIds.length === list.items.length, onChange: e => setChecked(e.target.checked ? list.items.map(m => m.id) : []) }) }),
+              h('th', { children: h('span', { 'aria-label': t('starColumn'), children: icon('starred') }) }), h('th', { children: t('sender') }), h('th', { children: t('subject') }), h('th', { children: t('date') })
             ] }) }),
             h('tbody', { children: list.items.map(m => h('tr', {
-              'aria-label': `打开 ${m.id}`, 'data-unread': m.unread, 'data-selected': selected?.id === m.id, tabIndex: 0,
+              'aria-label': t('openMessage', m.id), 'data-unread': m.unread, 'data-selected': selected?.id === m.id, tabIndex: 0,
               onClick: e => { if (!e.target?.closest?.('button,input')) void open(m); },
               onKeyDown: e => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); void open(m); } },
               children: [
-                h('td', { children: h('input', { type: 'checkbox', 'aria-label': `选择 ${m.id}`, checked: selectedIds.includes(m.id), disabled, onClick: e => e.stopPropagation(), onKeyDown: e => e.stopPropagation(), onChange: e => setChecked(old => e.target.checked ? [...new Set([...old, m.id])] : old.filter(id => id !== m.id)) }) }),
-                h('td', { children: h('button', { type: 'button', 'aria-label': `星标 ${m.id}`, className: 'mr-star', 'aria-pressed': m.starred, disabled: disabled || listBusy || moreBusy, title: m.starred ? '取消星标' : '加星标', onClick: e => { e.stopPropagation(); void changeFlags([m.id], 'starred', !m.starred); }, onKeyDown: e => e.stopPropagation(), children: icon('starred') }) }),
-                h('td', { title: m.address, children: m.sender || m.address }), h('td', { title: m.subject, children: m.subject || '（无标题）' }), h('td', { title: dateText(m.date), children: compactDate(m.date) })
+                h('td', { children: h('input', { type: 'checkbox', 'aria-label': t('selectMessage', m.id), checked: selectedIds.includes(m.id), disabled, onClick: e => e.stopPropagation(), onKeyDown: e => e.stopPropagation(), onChange: e => setChecked(old => e.target.checked ? [...new Set([...old, m.id])] : old.filter(id => id !== m.id)) }) }),
+                h('td', { children: h('button', { type: 'button', 'aria-label': t('starMessage', m.id), className: 'mr-star', 'aria-pressed': m.starred, disabled: disabled || listBusy || moreBusy, title: m.starred ? t('unstar') : t('star'), onClick: e => { e.stopPropagation(); void changeFlags([m.id], 'starred', !m.starred); }, onKeyDown: e => e.stopPropagation(), children: icon('starred') }) }),
+                h('td', { title: m.address, children: m.sender || m.address }), h('td', { title: m.subject, children: m.subject || t('noSubject') }), h('td', { title: dateText(m.date, locale), children: compactDate(m.date, locale) })
               ]
             }, m.id)) })
           ] }),
-          (moreBusy || moreError) && h('div', { className: 'mr-more-status', role: 'status', children: moreError ? [moreError, button('重试加载', () => { void loadMore(true); }, disabled)] : '正在加载…' }),
-          !list.items.length && h('div', { className: 'mr-empty', children: listBusy || moreBusy || (list.total > 0 && !list.endReached && !moreError) ? '正在加载…' : moreError ? '请重试继续加载剩余邮件。' : account?.configured ? '没有邮件。可更改筛选 / 搜索，或重新进入邮件页面刷新。' : '请先在账号设置中配置 163 / 126 邮箱，重新进入邮件页面将自动收信。' })
+          (moreBusy || moreError) && h('div', { className: 'mr-more-status', role: 'status', children: moreError ? [renderMessage(moreError, t, locale), button(t('retryMore'), () => { void loadMore(true); }, disabled)] : t('loading') }),
+          !list.items.length && h('div', { className: 'mr-empty', children: listBusy || moreBusy || (list.total > 0 && !list.endReached && !moreError) ? t('loading') : moreError ? t('retryRemaining') : account?.configured ? t('noMail') : t('setupFirst') })
         ] }),
-        results.length > 0 && h('div', { className: 'mr-results', role: 'status', children: results.map(r => h('div', { children: `${r.id} · ${r.ok ? '成功' : `失败：${resultError(r.error)}`}` }, r.id)) })
+        results.length > 0 && h('div', { className: 'mr-results', role: 'status', children: results.map(r => h('div', { children: `${r.id} · ${r.ok ? t('success') : t('failedResult', resultError(r.error, t, locale))}` }, r.id)) })
       ] }),
       h('article', {
-        className: 'mr-reader', 'aria-label': '邮件详情', 'aria-hidden': !readerOpen, inert: !readerOpen,
+        className: 'mr-reader', 'aria-label': t('messageDetails'), 'aria-hidden': !readerOpen, inert: !readerOpen,
         onTransitionEnd: finishReaderClose,
         onKeyDown: event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeDetail(); } },
         children: selected && h('div', { className: 'mr-reader-card', children: [
-          readerOpen && h('div', { className: 'mr-splitter', role: 'separator', 'aria-label': '调整详情宽度', 'aria-orientation': 'vertical', 'aria-valuenow': Math.round(readerShare * 100), 'aria-valuemin': Math.round(readerBounds().min * 100), 'aria-valuemax': Math.round(readerBounds().max * 100), tabIndex: 0, title: '拖动调整详情宽度，也可使用左右方向键', onPointerDown: startResize, onPointerMove: moveResize, onPointerUp: stopResize, onPointerCancel: stopResize, onLostPointerCapture: stopResize, onKeyDown: resizeKey, onDoubleClick: () => { if (live() && readerOpenRef.current) setShare(.46); } }),
+          readerOpen && h('div', { className: 'mr-splitter', role: 'separator', 'aria-label': t('resizeDetails'), 'aria-orientation': 'vertical', 'aria-valuenow': Math.round(readerShare * 100), 'aria-valuemin': Math.round(readerBounds().min * 100), 'aria-valuemax': Math.round(readerBounds().max * 100), tabIndex: 0, title: t('resizeTip'), onPointerDown: startResize, onPointerMove: moveResize, onPointerUp: stopResize, onPointerCancel: stopResize, onLostPointerCapture: stopResize, onKeyDown: resizeKey, onDoubleClick: () => { if (live() && readerOpenRef.current) setShare(.46); } }),
           h('header', { className: 'mr-reader-header', children: [
-            h('strong', { children: '邮件详情' }),
-            button('关闭详情', closeDetail, false, icon('close'))
+            h('strong', { children: t('messageDetails') }),
+            button(t('closeDetails'), closeDetail, false, icon('close'))
           ] }),
           h('div', { className: 'mr-reader-scroll', children: [
-            h('h2', { children: selected.subject || '（无标题）' }),
+            h('h2', { children: selected.subject || t('noSubject') }),
             h('div', { className: 'mr-sender', children: [
-              h('span', { className: 'mr-avatar', 'aria-hidden': true, children: Array.from(selected.sender || selected.address || '邮')[0] }),
+              h('span', { className: 'mr-avatar', 'aria-hidden': true, children: Array.from(selected.sender || selected.address || t('avatarFallback'))[0] }),
               h('div', { children: [
                 h('strong', { children: selected.sender || selected.address }),
                 h('div', { className: 'mr-muted', children: selected.address ? `<${selected.address}>` : '' }),
-                h('div', { className: 'mr-muted', children: `收件人：${selected.recipient || '（邮件未提供）'}` })
+                h('div', { className: 'mr-muted', children: t('recipient', selected.recipient || t('recipientUnknown')) })
               ] })
             ] }),
-            h('p', { className: 'mr-muted', children: `当前账号 ${account?.email || ''} · ${dateText(selected.date)}` }),
+            h('p', { className: 'mr-muted', children: t('currentAccount', account?.email || '', dateText(selected.date, locale)) }),
             h('div', { className: 'mr-reader-actions', children: [
-              h('span', { className: 'mr-muted', children: selected.unread ? '未读' : '已读' }),
-              button('详情标为未读', () => { if (readerOpenRef.current) void changeFlags([selected.id], 'seen', false); }, disabled || moreBusy, '标为未读')
+              h('span', { className: 'mr-muted', children: selected.unread ? t('unread') : t('read') }),
+              button(t('markUnreadDetails'), () => { if (readerOpenRef.current) void changeFlags([selected.id], 'seen', false); }, disabled || moreBusy, t('markUnread'))
             ] }),
-            h('p', { className: 'mr-muted', children: '已阻止外部资源与主动导航。外链和附件仅由您点击打开 / 下载。' }),
-            h('section', { className: 'mr-body', 'aria-label': '正文内容', children:
-              bodyError ? h('div', { role: 'alert', children: [bodyError, button('重试正文', () => open(selected), saving)] }) : !detail ? h('p', { children: '正在加载正文…' }) : [
+            h('p', { className: 'mr-muted', children: t('sandboxNotice') }),
+            h('section', { className: 'mr-body', 'aria-label': t('bodyContent'), children:
+              bodyError ? h('div', { role: 'alert', children: [renderMessage(bodyError, t, locale), button(t('retryBody'), () => open(selected), saving)] }) : !detail ? h('p', { children: t('loadingBody') }) : [
                 // Retain the strict CSP and empty sandbox; no email-supplied CSS or scripts.
-                h('div', { children: detail.body.html ? h(ThemedHtmlBody, { html: detail.body.html, onRendered: () => rendered(detail.message, detail.token), onError: () => { if (live() && readerOpenRef.current && detail.token === bodyToken.current) setBodyError('正文显示失败，请重试'); } }, detail.token) : h(PlainBody, { text: detail.body.text, onRendered: () => rendered(detail.message, detail.token) }, detail.token) }),
-                readState === 'failed' && h('div', { role: 'alert', children: ['正文已显示，但已读同步失败。', button('重试已读同步', () => { if (live() && readerOpenRef.current && detail.token === bodyToken.current) { setReadState('syncing'); void changeFlags([detail.message.id], 'seen', true, detail.token); } }, disabled || moreBusy)] }),
-                readState === 'waiting' && h('p', { className: 'mr-muted', children: '列表加载完成后同步已读…' }),
-                readState === 'syncing' && h('p', { className: 'mr-muted', children: '正在同步已读…' }),
-                ...(detail.body.links || []).map((link, index) => /^https?:\/\//i.test(link.url) && button(`打开外部链接 ${index}`, () => external(link, detail), saving, `↗ ${link.label || link.url}`)),
-                (detail.body.attachments || []).length > 0 && h('section', { className: 'mr-attachments', 'aria-label': '附件', children: [
-                  h('h3', { children: '附件' }),
+                h('div', { children: detail.body.html ? h(ThemedHtmlBody, { t, html: detail.body.html, onRendered: () => rendered(detail.message, detail.token), onError: () => { if (live() && readerOpenRef.current && detail.token === bodyToken.current) setBodyError(uiMessage('renderFailed')); } }, detail.token) : h(PlainBody, { t, text: detail.body.text, onRendered: () => rendered(detail.message, detail.token) }, detail.token) }),
+                readState === 'failed' && h('div', { role: 'alert', children: [t('readSyncFailed'), button(t('retryReadSync'), () => { if (live() && readerOpenRef.current && detail.token === bodyToken.current) { setReadState('syncing'); void changeFlags([detail.message.id], 'seen', true, detail.token); } }, disabled || moreBusy)] }),
+                readState === 'waiting' && h('p', { className: 'mr-muted', children: t('waitingReadSync') }),
+                readState === 'syncing' && h('p', { className: 'mr-muted', children: t('syncingRead') }),
+                ...(detail.body.links || []).map((link, index) => /^https?:\/\//i.test(link.url) && button(t('openLink', index), () => external(link, detail), saving, `↗ ${link.label || link.url}`)),
+                (detail.body.attachments || []).length > 0 && h('section', { className: 'mr-attachments', 'aria-label': t('attachments'), children: [
+                  h('h3', { children: t('attachments') }),
                   ...(detail.body.attachments || []).map(attachment => h('div', { className: 'mr-attachment', children: [
                     icon('attachment'),
-                    button(`下载附件 ${attachment.id}`, () => download(attachment, detail), Boolean(downloading) || saving, `${downloading === attachment.id ? '正在下载…' : '↓'} ${attachment.name} (${attachment.size ?? '?'} bytes)`)
+                    button(t('downloadAttachment', attachment.id), () => download(attachment, detail), Boolean(downloading) || saving, `${downloading === attachment.id ? t('downloading') : '↓'} ${attachment.name} (${attachment.size ?? '?'} bytes)`)
                   ] }, attachment.id))
                 ] })
               ]
@@ -608,16 +770,30 @@ function MailScope({ ctx, profile, gateway, epoch, recoverScope }) {
         ] })
       })
     ] }),
-    h('footer', { className: 'mr-footer', children: `进入邮件时自动收信 · 已读和星标立即同步 · 加粗为未读 · 上次刷新：${list.last_refresh ? dateText(list.last_refresh) : '尚未刷新'}` })
+    h('footer', { className: 'mr-footer', children: t('footer', list.last_refresh ? dateText(list.last_refresh, locale) : t('notRefreshed')) })
   ] });
 }
 
 export default {
-  id: 'mail-reader', name: '邮件', version: '0.1.5',
+  id: 'mail-reader', name: 'Mail Reader', version: '0.1.6',
   register(ctx) {
+    // Follow the desktop locale on first run (Chinese only for zh-*); an explicit choice always wins.
+    const saved = ctx.storage?.get('language', null);
+    const detected = /^zh/i.test(String(typeof navigator !== 'undefined' && navigator?.language || '')) ? 'zh-CN' : 'en';
+    const initial = saved === 'zh-CN' || saved === 'en' ? saved : detected;
+    const value = atom(initial);
+
+    const nav = locale => ({ id: 'mail-nav', area: SIDEBAR_NAV_AREA, data: { path: '/mail-reader', label: translator(locale)('mail'), codicon: 'mail' } });
+    const language = { value, set(locale) {
+      if ((locale !== 'en' && locale !== 'zh-CN') || locale === value.get()) return;
+      ctx.storage?.set('language', locale);
+      value.set(locale);
+      ctx.register(nav(locale));
+    } };
     ctx.registerMany([
-      { id: 'mail-page', area: ROUTES_AREA, data: { path: '/mail-reader' }, render: () => h(MailPage, { ctx }) },
-      { id: 'mail-nav', area: SIDEBAR_NAV_AREA, data: { path: '/mail-reader', label: '邮件', codicon: 'mail' } }
+      { id: 'mail-page', area: ROUTES_AREA, data: { path: '/mail-reader' }, render: () => h(MailPage, { ctx, language }) },
+      nav(initial),
     ]);
+
   }
 };

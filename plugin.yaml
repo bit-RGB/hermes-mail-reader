@@ -1,7 +1,7 @@
 name: mail-reader
-label: 邮件
+label: Mail Reader
 kind: standalone
-version: 0.1.5
-description: 163 / 126 多账号收件箱。选择账号或进入页面自动收信，不调用 AI，不提供发送、删除、归档或移动。
+version: 0.1.6
+description: Multi-account inbox for NetEase 163 and 126 mail. Fetches mail when you open Mail or switch accounts. No AI, sending, deleting, archiving, or moving messages.
 provides_tools: []
 provides_hooks: []
