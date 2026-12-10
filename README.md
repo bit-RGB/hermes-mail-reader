@@ -1,15 +1,24 @@
-# Hermes 邮件读取插件
+![Mail Reader — NetEase 163 / 126 inboxes in Hermes Desktop on Windows](docs/mail-reader-cover.png)
 
-English summary (for the Hermes plugin catalog and reviewers):
+# 📬 Mail Reader
 
-- **What it does:** an embedded 163 / 126 multi-account INBOX reader for Hermes Desktop — a sidebar page plus a dashboard backend API. Entering the page or switching accounts fetches mail once; no polling, no agent tools, no hooks, no AI involvement, no send / delete / move / archive.
-- **Network:** IMAPS on port 993 to NetEase `imap.163.com` / `imap.126.com` only. Nothing else leaves the machine; no telemetry.
-- **Stored credentials:** user-entered NetEase client auth codes (not passwords), encrypted with Windows per-user DPAPI at `<hermes-home>/mail-reader/credentials.bin`. Windows-only; it refuses to fall back to cleartext.
-- **Local data:** mail list and opened bodies are cached **unencrypted** in `<hermes-home>/mail-reader/mail.sqlite3`; attachments download to `<hermes-home>/mail-reader/downloads/` on click and are cleaned after 24 h.
-- **No self-updating code:** updates arrive only through the Hermes plugin catalog pin.
+**Read NetEase 163 / 126 inboxes inside Hermes Desktop on Windows.**
 
+在 Windows 版 Hermes Desktop 内读取网易 163 / 126 邮件，支持多账号切换和中英文界面。
 
-163 / 126 多账号 INBOX 阅读器，采用已经确认的 A「紧凑列表」：左侧图标导航（仅选中高亮），中间五列列表，右侧正文和附件。详情可关闭，展开与收起有过渡动画，关闭后列表恢复全宽；列表与详情之间的分隔线可拖动调整占比，支持左右方向键、Home/End 和双击复位，当前页面关闭后重开保留比例。表头采用随主题变化的不透明背景，滚动时固定，不透出行内容。支持 Escape 和系统减少动画设置。控件与星标采用 Hermes 主题色，无默认蓝色填充。
+- 搜索发件人或主题，查看正文并按需下载附件。
+- 已读和星标状态同步到邮箱服务器；不发送、不删除邮件，不使用 AI。
+
+## ⚡ 快速安装 / Quick install
+
+```bash
+hermes plugins install mail-reader --no-enable
+hermes plugins enable mail-reader
+```
+
+在 Hermes Desktop 的插件设置中启用 **Mail Reader**，然后从侧栏打开 **Mail / 邮件**。首次使用请[配置邮箱授权码](#配置邮箱)。
+
+In Hermes Desktop, enable **Mail Reader** in Plugins, then open **Mail** from the sidebar. Use **Account settings** to add your mailbox with a NetEase IMAP client authorization code, not your webmail password.
 
 ## 功能与边界
 
@@ -35,14 +44,7 @@ node --check desktop/plugin.js
 
 生产核心 `mail_reader/` 仅使用 Python 标准库；REST 使用 Hermes 自带 FastAPI；安装器使用 Hermes 自带 ruamel.yaml。前端是无构建的 ESM，仅使用 Hermes SDK 和宿主 React。
 
-## 安装
-
-Install and enable in the active Hermes profile（在当前 Hermes profile 中安装并启用）：
-
-```bash
-hermes plugins install https://github.com/bit-RGB/hermes-mail-reader --no-enable
-hermes plugins enable mail-reader
-```
+## 界面语言与升级
 
 Open **Mail → Account settings → Language** in Hermes Desktop. The default follows the desktop locale (Chinese on zh-* systems, English otherwise); the choice is saved on this desktop and does not change Hermes' language or translate email content.
 
@@ -58,7 +60,12 @@ Open **Mail → Account settings → Language** in Hermes Desktop. The default f
 4. 原单账号格式自动兼容，正常读取不重写；首次成功添加或切换时写入加密账号集合，旧邮件缓存保留。账号列表、授权码和邮件状态按当前profile隔离。
 5. 真实状态测试必须使用专用测试邮件，用户先授权，再验证自动已读、手动未读和星标，并在网易网页版核对。
 
-## 隐私与安全
+## 🔒 隐私与安全 / Privacy & security
+
+- **Network:** IMAPS on port 993 to NetEase `imap.163.com` / `imap.126.com` only for mailbox operations. No telemetry, no AI, no polling, no agent tools, and no hooks. Read and star flags sync back to the mail server; links open in your browser only when clicked.
+- **Credentials:** NetEase client authorization codes are stored per profile in `<hermes-home>/mail-reader/credentials.bin`, encrypted with Windows DPAPI, with no plaintext fallback.
+- **Local data:** Mail lists and opened bodies are cached **unencrypted** in `<hermes-home>/mail-reader/mail.sqlite3`. On-demand attachment downloads use `<hermes-home>/mail-reader/downloads/`; files older than 24 hours are pruned on a later download.
+- **Updates:** No self-updating code; the Hermes plugin catalog pins the reviewed version.
 
 - 授权码使用 Windows 当前用户 DPAPI 加密，保存在 `<home>/mail-reader/credentials.bin`；不可用时拒绝保存，不回退明文。
 - `<home>/mail-reader/mail.sqlite3` 中的列表和已打开正文**未加密**，属于敏感邮件数据；不要上传或共享该文件。
